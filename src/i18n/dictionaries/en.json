@@ -26,7 +26,7 @@
     ],
     "note": {
       "title": "Your note, right next to the poster.",
-      "text": "The note you wrote sits on the same page as the date and mood. You can also attach up to 10 photos of pamphlets or flyers to each film.",
+      "text": "The note you wrote sits on the same page as the date and mood. You can also place up to 10 photos between its paragraphs for each film.",
       "alt": "The rest of the note, and a scrap page with photos of a pamphlet and flyers"
     },
     "recommend": {
@@ -581,7 +581,6 @@
     "tocOpen": "Open this note's contents",
     "tocCover": "Cover",
     "tocNote": "Note",
-    "tocScrap": "Scraps",
     "pagePosition": "{page} / {total}",
     "pageSpread": "{start}–{end} / {total}",
     "prevPage": "Previous page",
@@ -663,20 +662,14 @@
     "posterUploadError": "Couldn't upload. Use a JPEG, PNG, or WebP up to 5 MB",
     "originalTitle": "Original title",
     "overview": "Synopsis",
-    "attachments": "Attachments",
-    "attachmentsAdd": "Add an image",
-    "attachmentRemove": "Remove image {number}",
-    "attachmentsInvalid": "Choose JPEG, PNG, or WebP images up to 5 MB",
-    "attachmentsLimit": "You can attach up to {max} images",
     "attachmentsUploadFailed": "The record was saved, but some images couldn't be attached",
     "note": "Note",
     "spreadBasics": "Viewing and film info",
-    "spreadNote": "Note and scraps",
+    "spreadNote": "Note",
     "editing": " (editing)",
     "pageBasics": "Viewing",
     "pageMovie": "Film info",
     "pageNote": "Note",
-    "pageScrap": "Scraps",
     "missingCount": "Check {count} fields",
     "toNote": "To the note",
     "backToRecord": "Back to the log",
@@ -703,9 +696,6 @@
     "creditCount": "{count} people",
     "done": "Done",
     "overviewPlaceholder": "Enter a synopsis (up to 2,000 characters)",
-    "scrap": "Scraps",
-    "scrapCount": "{count} / {max} · JPEG, PNG, WebP up to 5 MB",
-    "attachmentsDrop": "or drop it here",
     "countryNotFound": "Country not found. Try another spelling or a code like JP"
   },
   "account": {
@@ -765,6 +755,9 @@
     "bulletList": "Bulleted list",
     "orderedList": "Numbered list",
     "blockquote": "Quote",
+    "photo": "Insert a photo",
+    "photoInvalid": "Choose a JPEG, PNG, or WebP image up to 5 MB",
+    "photoLimit": "You can attach up to {max} images",
     "body": "Note",
     "charCount": "{count} characters"
   },

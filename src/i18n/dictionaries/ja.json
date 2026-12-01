@@ -26,7 +26,7 @@
     ],
     "note": {
       "title": "ポスターの隣に、その映画のノート。",
-      "text": "鑑賞日や雰囲気と同じページに、書いたノートが並びます。パンフレットやチラシの写真も、1本につき10枚まで添付できます。",
+      "text": "鑑賞日や雰囲気と同じページに、書いたノートが並びます。写真も、ノートの段落のあいだに1本につき10枚まで入れられます。",
       "alt": "ノートの続きと、パンフレットやチラシの写真を貼ったスクラップのページ"
     },
     "recommend": {
@@ -579,7 +579,6 @@
     "tocOpen": "このノートの目次を開く",
     "tocCover": "表紙",
     "tocNote": "ノート",
-    "tocScrap": "スクラップ",
     "pagePosition": "{page} / {total}",
     "pageSpread": "{start}–{end} / {total}",
     "prevPage": "前のページへ",
@@ -661,20 +660,14 @@
     "posterUploadError": "アップロードできませんでした。JPEG・PNG・WebP の5MBまでです",
     "originalTitle": "原題",
     "overview": "あらすじ",
-    "attachments": "添付画像",
-    "attachmentsAdd": "画像を貼る",
-    "attachmentRemove": "{number}枚目を外す",
-    "attachmentsInvalid": "JPEG・PNG・WebP の5MBまでの画像を選んでください",
-    "attachmentsLimit": "添付できるのは{max}枚までです",
     "attachmentsUploadFailed": "記録は保存しましたが、添付できなかった画像があります",
     "note": "ノート",
     "spreadBasics": "鑑賞情報と映画情報",
-    "spreadNote": "ノートとスクラップ",
+    "spreadNote": "ノート",
     "editing": "（編集中）",
     "pageBasics": "鑑賞情報",
     "pageMovie": "映画情報",
     "pageNote": "ノート",
-    "pageScrap": "スクラップ",
     "missingCount": "{count}つの項目を確認してください",
     "toNote": "ノートへ",
     "backToRecord": "記録に戻る",
@@ -701,9 +694,6 @@
     "creditCount": "{count}人",
     "done": "完了",
     "overviewPlaceholder": "あらすじを入力（2000文字まで）",
-    "scrap": "スクラップ",
-    "scrapCount": "{count} / {max} 枚 ・ JPEG・PNG・WebP 5MBまで",
-    "attachmentsDrop": "ドラッグでもOK",
     "countryNotFound": "国名が見つかりません。別の書き方か、国コード（例：JP）で入れてください"
   },
   "account": {
@@ -763,6 +753,9 @@
     "bulletList": "箇条書き",
     "orderedList": "番号付きリスト",
     "blockquote": "引用",
+    "photo": "写真を挿入",
+    "photoInvalid": "JPEG・PNG・WebP の5MBまでの画像を選んでください",
+    "photoLimit": "添付できるのは{max}枚までです",
     "body": "ノート",
     "charCount": "{count} 字"
   },

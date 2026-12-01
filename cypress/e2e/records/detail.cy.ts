@@ -74,19 +74,16 @@ describe("記録の詳細", () => {
     page().first().should("not.contain", "Raoul Coutard");
   });
 
-  it("表紙のあとにノート、最後にスクラップのページが続く", () => {
+  it("表紙のあとにノートが続き、ノートに入っていない添付画像のページは出さない", () => {
     cy.visit("/ja/records/1");
     cy.turnNotebookTo("観たきっかけ")
       .find("h2")
       .should("contain", "観たきっかけ");
     cy.turnNotebookToEnd();
-    page()
-      .last()
-      .find(
-        `button[aria-label^="${detail.attachmentOpen.split("{number}")[0]}"]`,
-      )
-      .should("have.length", 4);
     nextButton().should("be.disabled");
+    cy.get("main img[src*='pamphlet-2'], main img[src*='flyer']").should(
+      "not.exist",
+    );
   });
 
   it("広い画面では見開きで、ボタンと矢印キーで2ページずつめくり、端ではめくれない", () => {
@@ -196,20 +193,18 @@ describe("記録の詳細", () => {
     });
   });
 
-  describe("スクラップ", () => {
-    const openScrap = (number: number) => {
-      cy.turnNotebookToEnd();
-      cy.get(
-        `button[aria-label="${detail.attachmentOpen.replace("{number}", String(number))}"]:visible`,
-      ).click();
-    };
+  describe("ノートの写真", () => {
+    const photo = (number: number) =>
+      `button[aria-label="${detail.attachmentOpen.replace("{number}", String(number))}"]:visible`;
 
-    it("押すと大きく表示し、閉じるで戻る。詳細画面では削除できない", () => {
+    it("段落のあいだに出て、押すと大きく表示し、閉じるで戻る。詳細画面では削除できない", () => {
       cy.visit("/ja/records/1");
-      openScrap(2);
+      cy.turnNotebookTo("観たきっかけ");
+      cy.get(photo(1)).find("img[src*='pamphlet-1']").should("be.visible");
+      cy.get(photo(1)).click();
       cy.get("[role=dialog]").within(() => {
-        cy.contains("2 / 4").should("be.visible");
-        cy.get("img[src*='pamphlet-2']").should("be.visible");
+        cy.contains("1 / 2").should("be.visible");
+        cy.get("img[src*='pamphlet-1']").should("be.visible");
         cy.get(`button[aria-label="${detail.attachmentDelete}"]`).should(
           "not.exist",
         );
@@ -220,34 +215,37 @@ describe("記録の詳細", () => {
       cy.get("[role=dialog]").should("not.exist");
     });
 
-    it("左右のボタンと矢印キーで前後のスクラップに移り、端ではボタンを押せない", () => {
+    it("左右のボタンと矢印キーで、ノートの中の前後の写真に移り、端ではボタンを押せない", () => {
       cy.visit("/ja/records/1");
-      openScrap(1);
+      cy.turnNotebookTo("観たきっかけ");
+      cy.get(photo(1)).click();
       const prev = () =>
         cy.get(`button[aria-label="${detail.attachmentPrev}"]`);
       const next = () =>
         cy.get(`button[aria-label="${detail.attachmentNext}"]`);
-      cy.contains("[role=dialog]", "1 / 4").should("be.visible");
+      cy.contains("[role=dialog]", "1 / 2").should("be.visible");
       prev().should("be.disabled");
+      cy.get("body").type("{rightArrow}");
+      cy.contains("[role=dialog]", "2 / 2").should("be.visible");
+      cy.get("[role=dialog] img[src*='sketch']").should("be.visible");
+      cy.get("body").type("{leftArrow}");
+      cy.contains("[role=dialog]", "1 / 2").should("be.visible");
       next().click();
-      cy.contains("[role=dialog]", "2 / 4").should("be.visible");
-      cy.get("body").type("{rightArrow}{rightArrow}");
-      cy.contains("[role=dialog]", "4 / 4").should("be.visible");
+      cy.contains("[role=dialog]", "2 / 2").should("be.visible");
       next().should("be.disabled");
       prev().click();
-      cy.contains("[role=dialog]", "3 / 4").should("be.visible");
-      cy.get("body").type("{leftArrow}");
-      cy.contains("[role=dialog]", "2 / 4").should("be.visible");
+      cy.contains("[role=dialog]", "1 / 2").should("be.visible");
     });
 
-    it("スマホでも、下のボタンで前後のスクラップに移る", () => {
+    it("スマホでも、下のボタンで前後の写真に移る", () => {
       cy.viewport(390, 844);
       cy.visit("/ja/records/1");
-      openScrap(1);
+      cy.turnNotebookTo("観たきっかけ");
+      cy.get(photo(1)).click();
       cy.get(`button[aria-label="${detail.attachmentNext}"]`)
         .should("be.visible")
         .click();
-      cy.contains("[role=dialog]", "2 / 4").should("be.visible");
+      cy.contains("[role=dialog]", "2 / 2").should("be.visible");
     });
   });
 

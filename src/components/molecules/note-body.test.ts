@@ -3,8 +3,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { NoteBody } from "@/components/molecules/note-body";
 
-function html(content: object) {
-  return renderToStaticMarkup(createElement(NoteBody, { content }))
+function html(content: object, photos?: { url: string; label: string }[]) {
+  return renderToStaticMarkup(createElement(NoteBody, { content, photos }))
     .replace(/^<div[^>]*>/, "")
     .replace(/<\/div>$/, "");
 }
@@ -126,6 +126,28 @@ describe("NoteBody", () => {
         ],
       }),
     ).toBe("code");
+  });
+
+  it("renders an attached photo as a button that opens it, and leaves out a photo that is not attached", () => {
+    const result = html(
+      {
+        type: "doc",
+        content: [
+          { type: "image", attrs: { src: "https://example.com/2.jpg" } },
+          { type: "image", attrs: { src: "https://example.com/9.jpg" } },
+        ],
+      },
+      [
+        { url: "https://example.com/1.jpg", label: "添付 1 を開く" },
+        { url: "https://example.com/2.jpg", label: "添付 2 を開く" },
+      ],
+    );
+    expect(result).toContain(
+      '<button type="button" aria-label="添付 2 を開く"',
+    );
+    expect(result).toContain('<img src="https://example.com/2.jpg" alt=""/>');
+    expect(result).not.toContain("9.jpg");
+    expect(result.match(/<button/g)).toHaveLength(1);
   });
 
   it("renders an empty document as nothing", () => {

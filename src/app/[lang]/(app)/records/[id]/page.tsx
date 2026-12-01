@@ -7,7 +7,7 @@ import { getRecord } from "@/api/record/get-record";
 import { getRecordAttachments } from "@/api/record/get-record-attachments";
 import { buttonVariants } from "@/components/atoms/button";
 import { LocalDate } from "@/components/atoms/local-date";
-import { NoteNode } from "@/components/molecules/note-body";
+import { isShownNode, NoteNode } from "@/components/molecules/note-body";
 import { DeleteRecordDialog } from "@/components/organisms/delete-record-dialog";
 import {
   RecordCoverHeader,
@@ -16,10 +16,12 @@ import {
 } from "@/components/organisms/record-cover";
 import { RecordNotebook } from "@/components/organisms/record-notebook";
 import { getDictionary, getLocale } from "@/i18n/get-dictionary";
-import { hasText } from "@/lib/note/has-text";
+import { hasContent } from "@/lib/note/has-content";
+import { noteImageUrls } from "@/lib/note/image-urls";
 import { noteHeadings } from "@/lib/note/note-headings";
 import { movieInfoRows } from "@/lib/record/movie-info-rows";
 import { cn } from "@/lib/style/cn";
+import { interpolate } from "@/lib/text/interpolate";
 import { fromKey, safeFromHref } from "@/lib/url/back-href";
 
 const toolbarButton =
@@ -65,21 +67,27 @@ export default async function RecordPage({
         ]
       : []),
   ];
-  const noteBlocks =
-    record.note && hasText(record.note)
-      ? (record.note.content ?? []).map((node, index) => (
-          // biome-ignore lint/suspicious/noArrayIndexKey: the nodes have no IDs and never reorder
-          <NoteNode key={index} node={node} />
-        ))
+  const noteAttachments = [
+    ...new Set(record.note ? noteImageUrls(record.note) : []),
+  ].flatMap((url) => attachments.filter((a) => a.imageUrl === url));
+  const photos = noteAttachments.map((attachment, i) => ({
+    url: attachment.imageUrl,
+    label: interpolate(d.attachmentOpen, { number: i + 1 }),
+  }));
+  const noteNodes =
+    record.note && hasContent(record.note)
+      ? (record.note.content ?? []).filter((node) => isShownNode(node, photos))
       : [];
+  const noteBlocks = noteNodes.map((node, index) => (
+    // biome-ignore lint/suspicious/noArrayIndexKey: the nodes have no IDs and never reorder
+    <NoteNode key={index} node={node} photos={photos} />
+  ));
 
   return (
     <RecordNotebook
       coverBlocks={coverBlocks}
       noteBlocks={noteBlocks}
-      noteHeadings={
-        noteBlocks.length > 0 ? noteHeadings(record.note?.content ?? []) : []
-      }
+      noteHeadings={noteBlocks.length > 0 ? noteHeadings(noteNodes) : []}
       coverFooter={
         <span>
           {d.createdAt}{" "}
@@ -90,7 +98,7 @@ export default async function RecordPage({
           />
         </span>
       }
-      attachments={attachments}
+      attachments={noteAttachments}
       back={
         <Link
           href={backHref}

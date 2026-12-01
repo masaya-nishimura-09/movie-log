@@ -6,11 +6,12 @@ import { ApiError } from "@/api/client/api-error";
 import { addRecordAttachment } from "@/api/record/add-record-attachment";
 import { deleteRecordAttachment } from "@/api/record/delete-record-attachment";
 import { posterContentTypes, posterMaxBytes } from "@/schemas/media/media";
+import type { Attachment } from "@/schemas/record/attachment";
 
 export async function addAttachmentAction(
   recordId: string,
   formData: FormData,
-): Promise<ActionResult<null>> {
+): Promise<ActionResult<Attachment>> {
   const file = formData.get("file");
   if (
     !(file instanceof File) ||
@@ -21,8 +22,9 @@ export async function addAttachmentAction(
     return { success: false, messageKey: "attachmentsUploadError" };
   }
 
+  let attachment: Attachment;
   try {
-    await addRecordAttachment(recordId, file);
+    attachment = await addRecordAttachment(recordId, file);
   } catch (error) {
     if (error instanceof ApiError) {
       return { success: false, messageKey: "attachmentsUploadError" };
@@ -30,7 +32,7 @@ export async function addAttachmentAction(
     throw error;
   }
   refresh();
-  return { success: true, data: null };
+  return { success: true, data: attachment };
 }
 
 export async function deleteAttachmentAction(

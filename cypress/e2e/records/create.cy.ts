@@ -40,7 +40,7 @@ describe("記録の作成", () => {
     cy.pickChoice("platform", ja.enums.platform.hulu);
     cy.pickChoice("moodTags", ja.enums.moodTag.moving);
     cy.pickChoice("moodTags", ja.enums.moodTag.dark);
-    cy.get("input[type=file]:not([multiple])").selectFile(
+    cy.get("input[type=file][data-field=posterUrl]").selectFile(
       "cypress/fixtures/poster.png",
       { force: true },
     );
@@ -108,52 +108,38 @@ describe("記録の作成", () => {
     });
   });
 
-  it("スクラップのページで画像を貼ると、保存した記録に添付される", () => {
+  it("ノートに写真を挿入して保存すると、ノートの段落のあいだに写真が出て、押すと大きく開く", () => {
     cy.visit("/ja/records/new");
-    cy.fillRecordBasics(`E2E 新規添付 ${Date.now()}`);
+    cy.fillRecordBasics(`E2E ノートの写真 ${Date.now()}`);
     cy.get("#releaseYear").type("2020");
     next();
-    cy.get("form input[type=file][multiple]").selectFile(
-      [
-        "cypress/fixtures/poster.png",
-        "cypress/fixtures/not-image.txt",
-        "cypress/fixtures/poster.png",
-      ],
+    cy.get("[role=textbox]").click().type("写真の前{enter}");
+    cy.get("form [role=toolbar] input[type=file]").selectFile(
+      "cypress/fixtures/not-image.txt",
       { force: true },
     );
-    cy.contains("[role=alert]", form.attachmentsInvalid).should("be.visible");
-    cy.get("form li img").should("have.length", 2);
-    cy.contains(
-      form.scrapCount.replace("{count}", "2").replace("{max}", "10"),
-    ).should("be.visible");
-    cy.get(
-      `button[aria-label="${form.attachmentRemove.replace("{number}", "2")}"]`,
-    ).click();
-    cy.get("form li img").should("have.length", 1);
+    cy.contains("[role=alert]", ja.noteEditor.photoInvalid).should(
+      "be.visible",
+    );
+    cy.get("form [role=toolbar] input[type=file]").selectFile(
+      "cypress/fixtures/poster.png",
+      { force: true },
+    );
+    cy.get("[role=textbox] img[src^='blob:']").should("have.length", 1);
+    cy.get("[role=textbox]").type("写真の後");
     save();
     cy.location("pathname").should("match", /^\/ja\/records\/\d+$/);
-    cy.turnNotebookToEnd();
-    cy.get(`${notebookContent} img[src^='data:image/png']`).should(
-      "have.length",
-      1,
-    );
-  });
-
-  it("画像は10枚までしか貼れない", () => {
-    cy.visit("/ja/records/new");
-    cy.fillRecordBasics(`E2E 新規添付上限 ${Date.now()}`);
-    cy.get("#releaseYear").type("2020");
-    next();
-    cy.get("form input[type=file][multiple]").selectFile(
-      Array.from({ length: 11 }, () => "cypress/fixtures/poster.png"),
-      { force: true },
-    );
-    cy.contains(
-      "[role=alert]",
-      form.attachmentsLimit.replace("{max}", "10"),
-    ).should("be.visible");
-    cy.get("form li img").should("have.length", 10);
-    cy.get("form input[type=file][multiple]").should("not.exist");
+    cy.contains(`${notebookContent} p`, "写真の前")
+      .next()
+      .should("match", "button")
+      .find("img[src^='data:image/png']")
+      .should("be.visible");
+    cy.contains(`${notebookContent} p`, "写真の前")
+      .next()
+      .next()
+      .should("contain.text", "写真の後");
+    cy.contains(`${notebookContent} p`, "写真の前").next().click();
+    cy.contains("[role=dialog]", "1 / 1").should("be.visible");
   });
 
   it("タイトルの候補を選ぶと、映画の情報とポスターが自動で入る", () => {
@@ -256,30 +242,30 @@ describe("記録の作成", () => {
     cy.focused().should("have.id", "releaseYear");
   });
 
-  it("スマホでは4つのページを順に進み、ページごとに確かめる", () => {
+  it("スマホでは3つのページを順に進み、ページごとに確かめる", () => {
     cy.viewport(390, 844);
     cy.visit("/ja/records/new");
-    position().should("contain.text", `1 / 4 ・ ${form.pageBasics}`);
+    position().should("contain.text", `1 / 3 ・ ${form.pageBasics}`);
     next();
     cy.contains(form.errors.title).should("be.visible");
     cy.contains(form.errors.releaseYear).should("not.exist");
     cy.fillRecordBasics("スマホテスト", { score: 3 });
     next();
-    position().should("contain.text", `2 / 4 ・ ${form.pageMovie}`);
+    position().should("contain.text", `2 / 3 ・ ${form.pageMovie}`);
     next();
     cy.contains(form.errors.releaseYear).should("be.visible");
     cy.get("#releaseYear").type("2020");
     next();
-    position().should("contain.text", `3 / 4 ・ ${form.pageNote}`);
-    next();
-    position().should("contain.text", `4 / 4 ・ ${form.pageScrap}`);
+    position().should("contain.text", `3 / 3 ・ ${form.pageNote}`);
+    cy.contains("button:visible", form.next).should("not.exist");
+    cy.contains("button:visible", form.save).should("be.visible");
     cy.contains("button:visible", form.back).click();
-    position().should("contain.text", `3 / 4 ・ ${form.pageNote}`);
+    position().should("contain.text", `2 / 3 ・ ${form.pageMovie}`);
   });
 
   it("画像以外のファイルはポスターにできない", () => {
     cy.visit("/ja/records/new");
-    cy.get("input[type=file]:not([multiple])").selectFile(
+    cy.get("input[type=file][data-field=posterUrl]").selectFile(
       {
         contents: "cypress/fixtures/not-image.txt",
         fileName: "not-image.png",
@@ -368,12 +354,12 @@ describe("記録の作成（候補とアップロード）", () => {
         res.setDelay(1500);
       });
     });
-    cy.get("input[type=file]:not([multiple])").selectFile(
+    cy.get("input[type=file][data-field=posterUrl]").selectFile(
       "cypress/fixtures/poster.png",
       { force: true },
     );
     cy.contains(form.uploadingPoster).should("be.visible");
-    cy.get("input[type=file]:not([multiple])").should("be.disabled");
+    cy.get("input[type=file][data-field=posterUrl]").should("be.disabled");
     cy.get("input[name=posterUrl]")
       .invoke("val")
       .should("match", /^https:\/\/mock\.invalid\/posters\//);
@@ -381,7 +367,7 @@ describe("記録の作成（候補とアップロード）", () => {
 
   it("5MB を超える画像はアップロードできない", () => {
     cy.visit("/ja/records/new");
-    cy.get("input[type=file]:not([multiple])").selectFile(
+    cy.get("input[type=file][data-field=posterUrl]").selectFile(
       {
         contents: Cypress.Buffer.alloc(5 * 1024 * 1024 + 1),
         fileName: "large.png",

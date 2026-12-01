@@ -68,6 +68,16 @@ describe("readRecordForm", () => {
     expect(readRecordForm(formData([["note", "{"]])).note).toBeUndefined();
   });
 
+  it("keeps a note that has only a photo", () => {
+    const content = {
+      type: "doc",
+      content: [{ type: "image", attrs: { src: "https://example.com/1.jpg" } }],
+    };
+    expect(
+      readRecordForm(formData([["note", JSON.stringify(content)]])).note,
+    ).toEqual(content);
+  });
+
   it("orders credits by their index and drops rows without a name", () => {
     const values = readRecordForm(
       formData([

@@ -63,6 +63,10 @@ export function orderedList(...items: string[]) {
   };
 }
 
+export function image(src: string) {
+  return { type: "image", attrs: { src } };
+}
+
 export function blockquote(value: string) {
   return { type: "blockquote", content: [paragraph(value)] };
 }

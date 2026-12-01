@@ -24,7 +24,7 @@ type RecordFormNotebookProps = {
   page: number;
   onBack: () => void;
   onNext: () => void;
-  panels: [ReactNode, ReactNode, ReactNode, ReactNode];
+  panels: [ReactNode, ReactNode, ReactNode];
   missingCount: number;
   alert?: string;
   backHref: string;
@@ -34,7 +34,7 @@ type RecordFormNotebookProps = {
   dict: Dictionary["recordForm"];
 };
 
-const spreadCount = recordPageCount / 2;
+const spreadCount = Math.ceil(recordPageCount / 2);
 
 export function RecordFormNotebook({
   mode,
@@ -54,12 +54,7 @@ export function RecordFormNotebook({
   const lastSpread = spread === spreadCount - 1;
   const lastPage = page === recordPageCount - 1;
   const spreadNames = [dict.spreadBasics, dict.spreadNote];
-  const pageNames = [
-    dict.pageBasics,
-    dict.pageMovie,
-    dict.pageNote,
-    dict.pageScrap,
-  ];
+  const pageNames = [dict.pageBasics, dict.pageMovie, dict.pageNote];
   const saveLabel = mode === "edit" ? dict.saveChanges : dict.save;
   const message =
     alert ??
@@ -244,7 +239,7 @@ export function RecordFormNotebook({
       <RingNotebook variant="responsive">
         {panels.map((panel, index) => (
           <NotebookPage
-            // biome-ignore lint/suspicious/noArrayIndexKey: the four pages are fixed
+            // biome-ignore lint/suspicious/noArrayIndexKey: the three pages are fixed
             key={index}
             side={index % 2 === 0 ? "auto-left" : "auto-right"}
             label={pageNames[index]}
@@ -254,6 +249,13 @@ export function RecordFormNotebook({
             {panel}
           </NotebookPage>
         ))}
+        <NotebookPage
+          side="auto-right"
+          className={cn(
+            "max-lg:hidden lg:h-auto lg:min-h-175",
+            spread !== spreadCount - 1 && "lg:hidden",
+          )}
+        />
       </RingNotebook>
     </NotebookScreen>
   );

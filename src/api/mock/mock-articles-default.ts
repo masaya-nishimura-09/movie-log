@@ -4,6 +4,7 @@ import {
   bulletList,
   doc,
   heading,
+  image,
   type MockArticle,
   orderedList,
   paragraph,
@@ -26,6 +27,7 @@ export const defaultArticles: MockArticle[] = [
           "I had seen its name in film-history books many times without ever watching it. When I learned it was only ninety minutes, I started it casually. Afterward I slightly regretted that. It was a film to watch sitting up straight.",
         ),
       ),
+      image("/mock-attachments/pamphlet-1.webp"),
       heading(t("あらすじ(結末は書かない)", "Synopsis (without the ending)")),
       paragraph(
         t(
@@ -46,6 +48,7 @@ export const defaultArticles: MockArticle[] = [
           "The scenes in the car make it clear. The same person is talking in the same place, and in the middle of a line the picture jumps a little ahead. In an ordinary film this would look unnatural, but here it reads as the restlessness of the person talking.",
         ),
       ),
+      image("/mock-attachments/sketch.webp"),
       bulletList(
         t("カットのつなぎ目", "Where the shots join"),
         t("台詞の間", "The pauses in dialogue"),

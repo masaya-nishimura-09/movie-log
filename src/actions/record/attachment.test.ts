@@ -28,13 +28,18 @@ beforeEach(() => {
 });
 
 describe("addAttachmentAction", () => {
-  it("attaches JPEG, PNG and WebP images to the record and refreshes the page", async () => {
-    addRecordAttachment.mockResolvedValue({ attachmentId: "1" });
+  it("attaches JPEG, PNG and WebP images to the record, returns the attachment and refreshes the page", async () => {
+    const attachment = {
+      attachmentId: "1",
+      imageUrl: "https://example.com/1.jpg",
+      createdAt: "2026-01-01T00:00:00Z",
+    };
+    addRecordAttachment.mockResolvedValue(attachment);
     for (const type of ["image/jpeg", "image/png", "image/webp"]) {
       const file = new File(["x"], "a", { type });
       await expect(addAttachmentAction("3", form(file))).resolves.toEqual({
         success: true,
-        data: null,
+        data: attachment,
       });
       expect(addRecordAttachment).toHaveBeenLastCalledWith("3", file);
     }

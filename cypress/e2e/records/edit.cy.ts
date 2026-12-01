@@ -13,17 +13,27 @@ const openEdit = () => {
   cy.location("pathname").should("match", /\/edit$/);
 };
 
-function createWithScraps(title: string, count: number) {
+const photoInput = "form [role=toolbar] input[type=file]";
+
+function createWithNotePhotos(title: string, count = 1) {
   cy.visit("/ja/records/new");
   cy.fillRecordBasics(title);
   cy.get("#releaseYear").type("2020");
   cy.contains("button:visible", form.next).click();
-  cy.get("form input[type=file][multiple]").selectFile(
-    Array.from({ length: count }, () => "cypress/fixtures/poster.png"),
-    { force: true },
-  );
+  cy.get("[role=textbox]").click().type("写真の前{enter}");
+  for (let i = 0; i < count; i++) {
+    cy.get(photoInput).selectFile("cypress/fixtures/poster.png", {
+      force: true,
+    });
+  }
+  cy.get("[role=textbox] img").should("have.length", count);
+  cy.get("[role=textbox]").type("写真の後");
   cy.contains("button:visible", form.save).click();
   cy.location("pathname").should("match", /^\/ja\/records\/\d+$/);
+  cy.contains(`${notebookContent} p`, "写真の前")
+    .next()
+    .find("img")
+    .should("be.visible");
 }
 
 describe("記録の編集", () => {
@@ -65,7 +75,7 @@ describe("記録の編集", () => {
     cy.get('input[name=score][value="2"]').check({ force: true });
     cy.pickChoice("platform", ja.enums.platform.hulu);
     cy.pickChoice("moodTags", ja.enums.moodTag.tense);
-    cy.get("input[type=file]:not([multiple])").selectFile(
+    cy.get("input[type=file][data-field=posterUrl]").selectFile(
       "cypress/fixtures/poster.png",
       { force: true },
     );
@@ -170,66 +180,73 @@ describe("記録の編集", () => {
     );
   });
 
-  it("貼ってある画像を外し、新しい画像を足して保存すると、詳細画面に反映される", () => {
-    createWithScraps(`E2E 編集添付 ${Date.now()}`, 1);
+  it("ノートの写真をエディタで消して保存すると、ノートから消え、編集画面にも出ない", () => {
+    createWithNotePhotos(`E2E ノートの写真を消す ${Date.now()}`);
     openEdit();
     toNote();
-    cy.get("form li img").should("have.length", 1);
-    cy.get(
-      `button[aria-label="${form.attachmentRemove.replace("{number}", "1")}"]`,
-    ).click();
-    cy.get("form li img").should("have.length", 0);
-    cy.get("form input[type=file][multiple]").selectFile(
-      [
-        "cypress/fixtures/poster.png",
-        "cypress/fixtures/not-image.txt",
-        "cypress/fixtures/poster.png",
-      ],
-      { force: true },
-    );
-    cy.contains("[role=alert]", form.attachmentsInvalid).should("be.visible");
-    cy.get("form li img").should("have.length", 2);
+    cy.get("[role=textbox] img").should("have.length", 1).click();
+    cy.get("[role=textbox]").type("{backspace}");
+    cy.get("[role=textbox] img").should("not.exist");
     saveChanges();
     cy.location("pathname").should("match", /^\/ja\/records\/\d+$/);
-    cy.turnNotebookToEnd();
-    cy.get(`${notebookContent} img[src^='data:image/png']`).should(
+    cy.contains(`${notebookContent} p`, "写真の前")
+      .next()
+      .should("contain.text", "写真の後");
+    cy.get(`${notebookContent} img`).should("not.exist");
+    openEdit();
+    toNote();
+    cy.get("[role=textbox] img").should("not.exist");
+  });
+
+  it("写真を足して保存すると、前からある写真と並んで出る", () => {
+    createWithNotePhotos(`E2E ノートの写真を足す ${Date.now()}`);
+    openEdit();
+    toNote();
+    cy.get("[role=textbox]").type("{moveToEnd}");
+    cy.get(photoInput).selectFile("cypress/fixtures/poster.png", {
+      force: true,
+    });
+    cy.get("[role=textbox] img").should("have.length", 2);
+    saveChanges();
+    cy.location("pathname").should("match", /^\/ja\/records\/\d+$/);
+    cy.get(`${notebookContent} button img[src^='data:image/png']`).should(
       "have.length",
       2,
     );
   });
 
-  it("貼ってある画像も含めて10枚までしか貼れない", () => {
-    createWithScraps(`E2E 編集添付上限 ${Date.now()}`, 3);
+  it("写真を消してもキャンセルすると、ノートの写真は変わらない", () => {
+    createWithNotePhotos(`E2E ノートの写真の取り消し ${Date.now()}`);
     openEdit();
     toNote();
-    cy.get("form li img").should("have.length", 3);
-    cy.get("form input[type=file][multiple]").selectFile(
-      Array.from({ length: 8 }, () => "cypress/fixtures/poster.png"),
-      { force: true },
-    );
-    cy.contains(
-      "[role=alert]",
-      form.attachmentsLimit.replace("{max}", "10"),
-    ).should("be.visible");
-    cy.get("form li img").should("have.length", 10);
-    cy.get("form input[type=file][multiple]").should("not.exist");
-  });
-
-  it("画像を外してもキャンセルすると、添付は変わらない", () => {
-    createWithScraps(`E2E 編集添付取り消し ${Date.now()}`, 1);
-    openEdit();
-    toNote();
-    cy.get(
-      `button[aria-label="${form.attachmentRemove.replace("{number}", "1")}"]`,
-    ).click();
+    cy.get("[role=textbox] img").click();
+    cy.get("[role=textbox]").type("{backspace}");
+    cy.get("[role=textbox] img").should("not.exist");
     cy.contains("button:visible", form.back).click();
     cy.contains("a:visible", form.cancel).click();
     cy.location("pathname").should("match", /^\/ja\/records\/\d+$/);
-    cy.turnNotebookToEnd();
-    cy.get(`${notebookContent} img[src^='data:image/png']`).should(
-      "have.length",
-      1,
-    );
+    cy.contains(`${notebookContent} p`, "写真の前")
+      .next()
+      .find("img[src^='data:image/png']")
+      .should("be.visible");
+  });
+
+  it("前からある写真も含めて10枚までしか挿入できない", () => {
+    createWithNotePhotos(`E2E ノートの写真の上限 ${Date.now()}`, 9);
+    openEdit();
+    toNote();
+    cy.get(photoInput).selectFile("cypress/fixtures/poster.png", {
+      force: true,
+    });
+    cy.get("[role=textbox] img").should("have.length", 10);
+    cy.get(photoInput).selectFile("cypress/fixtures/poster.png", {
+      force: true,
+    });
+    cy.contains(
+      "[role=alert]",
+      ja.noteEditor.photoLimit.replace("{max}", "10"),
+    ).should("be.visible");
+    cy.get("[role=textbox] img").should("have.length", 10);
   });
 
   it("ノートへ進むとき、1つ目の見開きにエラーがあると進まずに欄の下に理由を出す", () => {

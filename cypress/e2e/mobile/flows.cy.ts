@@ -28,10 +28,9 @@ describe("スマホの画面での操作", () => {
     cy.fillRecordBasics(title, { score: 4 });
     cy.contains("button:visible", form.next).click();
     cy.contains(
-      form.stepProgress.replace("{current}", "2").replace("{total}", "4"),
+      form.stepProgress.replace("{current}", "2").replace("{total}", "3"),
     ).should("be.visible");
     cy.get("#releaseYear").type("2020");
-    cy.contains("button:visible", form.next).click();
     cy.contains("button:visible", form.next).click();
     cy.contains("button:visible", form.save).click();
     cy.location("pathname").should("match", /^\/ja\/records\/\d+$/);
@@ -41,7 +40,6 @@ describe("スマホの画面での操作", () => {
     cy.contains("button:visible", form.next).click();
     cy.contains("button:visible", form.next).click();
     cy.get("[role=textbox]").click().type("スマホで編集");
-    cy.contains("button:visible", form.next).click();
     cy.contains("button:visible", form.saveChanges).click();
     cy.turnNotebookTo("スマホで編集");
     cy.contains("スマホで編集").should("be.visible");

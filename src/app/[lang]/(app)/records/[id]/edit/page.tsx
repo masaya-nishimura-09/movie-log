@@ -43,6 +43,7 @@ export default async function EditRecordPage({
         mode="edit"
         lang={lang}
         action={updateRecordAction.bind(null, id)}
+        updateRecord={updateRecordAction}
         attachments={attachments}
         addAttachment={addAttachmentAction}
         deleteAttachment={deleteAttachmentAction}

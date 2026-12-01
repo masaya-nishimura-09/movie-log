@@ -138,7 +138,7 @@ describe("スマホの画面", () => {
     cy.visit("/ja/records/new");
     const progress = ja.recordForm.stepProgress
       .replace("{current}", "1")
-      .replace("{total}", "4");
+      .replace("{total}", "3");
     cy.contains(`${progress} ・ ${ja.recordForm.pageBasics}`).should(
       "be.visible",
     );

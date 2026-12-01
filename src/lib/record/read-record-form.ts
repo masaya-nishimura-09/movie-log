@@ -1,11 +1,11 @@
 import type { JSONContent } from "@tiptap/react";
-import { hasText } from "@/lib/note/has-text";
+import { hasContent } from "@/lib/note/has-content";
 
 function readNote(value: string): unknown {
   if (value === "") return null;
   try {
     const content: JSONContent = JSON.parse(value);
-    return hasText(content) ? content : null;
+    return hasContent(content) ? content : null;
   } catch {
     return undefined;
   }

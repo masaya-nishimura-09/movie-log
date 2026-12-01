@@ -499,10 +499,6 @@ for (const [lang, t] of locales) {
           t.recordForm.spreadNote,
           t.recordForm.note,
           fill(t.noteEditor.charCount, { count: 0 }),
-          t.recordForm.scrap,
-          fill(t.recordForm.scrapCount, { count: 0, max: 10 }),
-          t.recordForm.attachmentsAdd,
-          t.recordForm.attachmentsDrop,
           t.recordForm.back,
           t.recordForm.save,
         );
@@ -514,6 +510,7 @@ for (const [lang, t] of locales) {
           t.noteEditor.bulletList,
           t.noteEditor.orderedList,
           t.noteEditor.blockquote,
+          t.noteEditor.photo,
         ]) {
           cy.get(`[aria-label="${label}"]`).should("exist");
         }

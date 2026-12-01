@@ -8,7 +8,10 @@ import {
   addAttachmentAction,
   deleteAttachmentAction,
 } from "@/actions/record/attachment";
-import { createRecordAction } from "@/actions/record/save-record";
+import {
+  createRecordAction,
+  updateRecordAction,
+} from "@/actions/record/save-record";
 import { RecordForm } from "@/components/organisms/record-form";
 import { getDictionary, getLocale } from "@/i18n/get-dictionary";
 import { emptyFormValues, maxReleaseYear } from "@/lib/record/to-form-values";
@@ -29,6 +32,7 @@ export default async function NewRecordPage() {
         mode="create"
         lang={lang}
         action={createRecordAction}
+        updateRecord={updateRecordAction}
         attachments={[]}
         addAttachment={addAttachmentAction}
         deleteAttachment={deleteAttachmentAction}

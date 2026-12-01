@@ -1,6 +1,6 @@
 import type { RecordFieldErrors } from "@/lib/record/field-error";
 
-export const recordPageCount = 4;
+export const recordPageCount = 3;
 
 export const recordFieldPages: Record<string, number> = {
   title: 0,

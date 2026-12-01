@@ -7,7 +7,6 @@ import { z } from "zod";
 import type { ActionResult } from "@/actions/action-result";
 import { NotebookHeading } from "@/components/atoms/notebook-heading";
 import { NoteEditor } from "@/components/molecules/note-editor";
-import { PendingAttachmentsField } from "@/components/molecules/pending-attachments-field";
 import { RecordBasicsFields } from "@/components/organisms/record-basics-fields";
 import { RecordFormNotebook } from "@/components/organisms/record-form-notebook";
 import { RecordMovieFields } from "@/components/organisms/record-movie-fields";
@@ -16,12 +15,13 @@ import { useMovieAssist } from "@/hooks/use-movie-assist";
 import { wideQuery } from "@/hooks/use-wide-screen";
 import type { Dictionary } from "@/i18n/get-dictionary";
 import type { Locale } from "@/i18n/locales";
+import { noteImageUrls } from "@/lib/note/image-urls";
+import { resolvePhotos } from "@/lib/note/resolve-photos";
 import type { RecordFieldErrors } from "@/lib/record/field-error";
 import { errorPages, fieldPage, spreadOf } from "@/lib/record/field-page";
 import { readRecordForm } from "@/lib/record/read-record-form";
 import { convertWatchedAt } from "@/lib/record/watched-at";
 import { dictMessage } from "@/lib/text/dict-message";
-import { interpolate } from "@/lib/text/interpolate";
 import type { MovieSuggestion, MovieValues } from "@/schemas/movie/movie";
 import { type Attachment, maxAttachments } from "@/schemas/record/attachment";
 import type { RecordFormValues } from "@/schemas/record/record-form";
@@ -34,11 +34,16 @@ type RecordFormProps = {
     previous: ActionResult<string> | undefined,
     formData: FormData,
   ) => Promise<ActionResult<string>>;
+  updateRecord: (
+    recordId: string,
+    previous: ActionResult<string> | undefined,
+    formData: FormData,
+  ) => Promise<ActionResult<string>>;
   attachments: Attachment[];
   addAttachment: (
     recordId: string,
     formData: FormData,
-  ) => Promise<ActionResult<null>>;
+  ) => Promise<ActionResult<Attachment>>;
   deleteAttachment: (
     recordId: string,
     attachmentId: string,
@@ -80,6 +85,7 @@ export function RecordForm({
   mode,
   lang,
   action,
+  updateRecord,
   attachments,
   addAttachment,
   deleteAttachment,
@@ -104,43 +110,100 @@ export function RecordForm({
   const movie = useMovieAssist(values, getMovie);
   const [picked, setPicked] = useState(false);
   const [page, setPage] = useState(0);
-  const [kept, setKept] = useState(attachments);
-  const [files, setFiles] = useState<File[]>([]);
+  const notePhotos = useRef(new Map<string, File>());
+  const [noteUrls, setNoteUrls] = useState<string[]>([]);
   const [stepErrors, setStepErrors] = useState<RecordFieldErrors>();
   const errors = stepErrors ?? failure?.errors;
   const formRef = useRef<HTMLFormElement>(null);
   const router = useRouter();
   const toastManager = Toast.useToastManager();
   const savedId = state?.success ? state.data : undefined;
-  const changes = useRef({ attachments, kept, files });
-  changes.current = { attachments, kept, files };
+  const newNoteUrls = [...new Set(noteUrls)].filter((url) =>
+    notePhotos.current.has(url),
+  );
+  const [initialNoteUrls] = useState(() =>
+    values.note ? noteImageUrls(values.note) : [],
+  );
+  const removed = attachments.filter(
+    (attachment) =>
+      initialNoteUrls.includes(attachment.imageUrl) &&
+      !noteUrls.includes(attachment.imageUrl),
+  );
+  const changes = useRef({ attachments, removed, newNoteUrls });
+  changes.current = { attachments, removed, newNoteUrls };
   const afterSave = useRef({
     router,
     toastManager,
     addAttachment,
     deleteAttachment,
+    updateRecord,
   });
-  afterSave.current = { router, toastManager, addAttachment, deleteAttachment };
+  afterSave.current = {
+    router,
+    toastManager,
+    addAttachment,
+    deleteAttachment,
+    updateRecord,
+  };
+
+  useEffect(() => {
+    const photos = notePhotos.current;
+    return () => {
+      for (const url of photos.keys()) URL.revokeObjectURL(url);
+    };
+  }, []);
 
   useEffect(() => {
     if (savedId === undefined) return;
-    const { router, toastManager, addAttachment, deleteAttachment } =
-      afterSave.current;
-    const { attachments, kept, files } = changes.current;
+    const {
+      router,
+      toastManager,
+      addAttachment,
+      deleteAttachment,
+      updateRecord,
+    } = afterSave.current;
+    const { attachments, removed, newNoteUrls } = changes.current;
+    const form = formRef.current;
     (async () => {
       let ok = true;
-      for (const attachment of attachments) {
-        if (kept.some((a) => a.attachmentId === attachment.attachmentId)) {
-          continue;
-        }
+      for (const attachment of removed) {
         const result = await deleteAttachment(savedId, attachment.attachmentId);
         if (!result.success) ok = false;
       }
-      for (const file of files) {
+      const uploaded = new Map<string, string>();
+      for (const url of newNoteUrls) {
+        const file = notePhotos.current.get(url);
+        if (!file) continue;
         const formData = new FormData();
         formData.set("file", file);
         const result = await addAttachment(savedId, formData);
-        if (!result.success) ok = false;
+        if (result.success) uploaded.set(url, result.data.imageUrl);
+        else ok = false;
+      }
+      if (form) {
+        const formData = new FormData(form);
+        const saved = String(formData.get("note") ?? "null");
+        const note = JSON.parse(saved);
+        if (note) {
+          const resolved = JSON.stringify(
+            resolvePhotos(
+              note,
+              uploaded,
+              new Set([
+                ...attachments
+                  .filter((attachment) => !removed.includes(attachment))
+                  .map((attachment) => attachment.imageUrl),
+                ...uploaded.values(),
+              ]),
+            ),
+          );
+          if (resolved !== saved) {
+            formData.set("note", resolved);
+            convertWatchedAt(formData);
+            const result = await updateRecord(savedId, undefined, formData);
+            if (!result.success) ok = false;
+          }
+        }
       }
       if (!ok) toastManager.add({ title: dict.attachmentsUploadFailed });
       router.push(`/${lang}/records/${savedId}`);
@@ -193,7 +256,7 @@ export function RecordForm({
       ? (dictMessage(dict, failure.messageKey) ?? dict.unexpectedError)
       : undefined;
   const missingCount = Object.keys(errors ?? {}).length;
-  const scrapTotal = kept.length + files.length;
+  const photoTotal = attachments.length - removed.length + newNoteUrls.length;
 
   return (
     <form
@@ -260,27 +323,10 @@ export function RecordForm({
             invalid={Boolean(errors?.note)}
             heading={<NotebookHeading>{dict.note}</NotebookHeading>}
             error={errors?.note ? dict.errors.note : undefined}
+            canAddPhoto={photoTotal < maxAttachments}
+            onPhotoAdd={(url, file) => notePhotos.current.set(url, file)}
+            onPhotosChange={setNoteUrls}
           />,
-          <div key="scrap" className="flex flex-col">
-            <div className="flex flex-wrap items-center justify-between gap-x-3">
-              <NotebookHeading>{dict.scrap}</NotebookHeading>
-              <p className="text-paper-muted text-xs leading-7">
-                {interpolate(dict.scrapCount, {
-                  count: scrapTotal,
-                  max: maxAttachments,
-                })}
-              </p>
-            </div>
-            <div className="mt-1.5">
-              <PendingAttachmentsField
-                files={files}
-                onChange={setFiles}
-                existing={kept}
-                onExistingChange={setKept}
-                dict={dict}
-              />
-            </div>
-          </div>,
         ]}
       />
     </form>

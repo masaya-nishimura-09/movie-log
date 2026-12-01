@@ -9,10 +9,10 @@ import {
   useRef,
   useState,
 } from "react";
+import { OpenNotePhotoContext } from "@/components/molecules/note-photo-button";
 import { NotebookPage } from "@/components/molecules/notebook-page";
 import { SingleFlip, SpreadFlip } from "@/components/molecules/page-flip";
 import { PageTurner } from "@/components/molecules/page-turner";
-import { ScrapBoard } from "@/components/molecules/scrap-board";
 import { AttachmentViewer } from "@/components/organisms/attachment-viewer";
 import { NotebookScreen } from "@/components/organisms/notebook-screen";
 import { RingNotebook } from "@/components/organisms/ring-notebook";
@@ -21,7 +21,7 @@ import { useSwipe } from "@/hooks/use-swipe";
 import { useWideScreen } from "@/hooks/use-wide-screen";
 import type { Dictionary } from "@/i18n/get-dictionary";
 import type { NoteHeading } from "@/lib/note/note-headings";
-import { notebookProseStyles } from "@/lib/note/prose-styles";
+import { notebookProseStyles, notePhotoStyles } from "@/lib/note/prose-styles";
 import { type BlockSize, paginate } from "@/lib/notebook/paginate";
 import { cn } from "@/lib/style/cn";
 import { interpolate } from "@/lib/text/interpolate";
@@ -41,8 +41,7 @@ type RecordNotebookProps = {
 
 type Page =
   | { kind: "cover"; blocks: number[] }
-  | { kind: "note"; blocks: number[] }
-  | { kind: "scrap" };
+  | { kind: "note"; blocks: number[] };
 
 type Layout = "spread" | "single";
 
@@ -139,7 +138,6 @@ export function RecordNotebook({
   const pages: Page[] = [
     ...sections.cover.map((blocks) => ({ kind: "cover" as const, blocks })),
     ...sections.note.map((blocks) => ({ kind: "note" as const, blocks })),
-    ...(attachments.length > 0 ? [{ kind: "scrap" as const }] : []),
   ];
   const step = layout === "spread" ? 2 : 1;
   const lastStart = Math.max(0, pages.length - 1);
@@ -203,22 +201,6 @@ export function RecordNotebook({
     if (!page) return null;
     const style = { "--page-shift": `${direction * 12}px` } as CSSProperties;
     const animation = still || !fadeIn ? undefined : "animate-page-in";
-    if (page.kind === "scrap") {
-      return (
-        <ScrapBoard
-          key={index}
-          style={style}
-          className={animation}
-          wide={layout === "spread"}
-          photos={attachments.map((attachment, i) => ({
-            id: attachment.attachmentId,
-            imageUrl: attachment.imageUrl,
-            label: interpolate(dict.attachmentOpen, { number: i + 1 }),
-          }))}
-          onOpen={setOpenAttachment}
-        />
-      );
-    }
     const blocks = page.kind === "cover" ? coverBlocks : noteBlocks;
     return (
       <div
@@ -226,7 +208,9 @@ export function RecordNotebook({
         style={style}
         className={cn(
           animation,
-          page.kind === "cover" ? coverStyles : notebookProseStyles,
+          page.kind === "cover"
+            ? coverStyles
+            : [notebookProseStyles, notePhotoStyles],
         )}
       >
         {page.blocks.map((block) => (
@@ -244,7 +228,10 @@ export function RecordNotebook({
           <Fragment key={index}>{block}</Fragment>
         ))}
       </div>
-      <div ref={noteMeasureRef} className={cn("relative", notebookProseStyles)}>
+      <div
+        ref={noteMeasureRef}
+        className={cn("relative", notebookProseStyles, notePhotoStyles)}
+      >
         {noteBlocks.map((block, index) => (
           // biome-ignore lint/suspicious/noArrayIndexKey: the blocks never reorder
           <Fragment key={index}>{block}</Fragment>
@@ -346,7 +333,6 @@ export function RecordNotebook({
   );
 
   const noteStart = pages.findIndex((page) => page.kind === "note");
-  const scrapIndex = pages.findIndex((page) => page.kind === "scrap");
   const tocEntries = [
     { key: "cover", label: dict.tocCover, index: 0, depth: 0 },
     ...(noteStart >= 0 && noteHeadings[0]?.block !== 0
@@ -360,9 +346,6 @@ export function RecordNotebook({
       ),
       depth: heading.level === 3 ? 1 : 0,
     })),
-    ...(scrapIndex >= 0
-      ? [{ key: "scrap", label: dict.tocScrap, index: scrapIndex, depth: 0 }]
-      : []),
   ].filter((entry) => entry.index >= 0);
   const shownEnd = start + step - 1;
 
@@ -425,16 +408,18 @@ export function RecordNotebook({
       onPointerDown={swipe.onPointerDown}
       onPointerUp={swipe.onPointerUp}
     >
-      {layout === null ? (
-        <>
-          <div className="hidden lg:block">{spread}</div>
-          <div className="h-full lg:hidden">{single}</div>
-        </>
-      ) : layout === "spread" ? (
-        spread
-      ) : (
-        single
-      )}
+      <OpenNotePhotoContext value={setOpenAttachment}>
+        {layout === null ? (
+          <>
+            <div className="hidden lg:block">{spread}</div>
+            <div className="h-full lg:hidden">{single}</div>
+          </>
+        ) : layout === "spread" ? (
+          spread
+        ) : (
+          single
+        )}
+      </OpenNotePhotoContext>
       <AttachmentViewer
         attachments={attachments}
         index={openAttachment}

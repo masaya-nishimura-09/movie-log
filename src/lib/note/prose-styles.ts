@@ -11,3 +11,6 @@ export const notebookProseStyles = [
   "[&>blockquote]:relative [&>blockquote]:ml-auto [&>blockquote]:w-full [&>blockquote]:max-w-85 [&>blockquote]:bg-[#e4e5d3] [&>blockquote]:px-6 [&>blockquote]:pt-5.5 [&>blockquote]:pb-5 [&>blockquote]:font-display [&>blockquote]:text-[15px] [&>blockquote]:leading-[1.75] [&>blockquote]:shadow-[0_8px_16px_rgb(10_41_71/0.13)] lg:[&>blockquote]:text-base",
   "[&>blockquote]:before:absolute [&>blockquote]:before:-top-2.75 [&>blockquote]:before:left-1/2 [&>blockquote]:before:h-5.5 [&>blockquote]:before:w-21 [&>blockquote]:before:-translate-x-1/2 [&>blockquote]:before:bg-[rgb(139_94_60/0.26)] [&>blockquote]:before:content-['']",
 ].join(" ");
+
+export const notePhotoStyles =
+  "[&>:is(img,button)]:my-7 [&>:is(img,button):first-child]:mt-0 [&_img]:block [&_img]:max-h-49 [&>img]:max-w-1/2 [&_img]:bg-white [&_img]:p-1.5 [&_img]:shadow-[0_5px_12px_rgb(10_41_71/0.15)] lg:[&_img]:p-1.75";

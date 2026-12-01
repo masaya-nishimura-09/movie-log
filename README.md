@@ -64,16 +64,16 @@ UI components are organized into atoms, molecules, and organisms.
   countries, genres, credits, and poster) filled in from TMDB
 - Poster image uploads
 - Viewing date selection from a calendar, with shortcuts for today and yesterday
-- Up to 10 attached images per record, such as pamphlets, flyers, or drawings,
-  added when creating a record or later, and viewed one by one
+- Photos placed between the paragraphs of a note (up to 10 per record),
+  opened larger with a click and viewed one by one
   with previous and next buttons
 - One note per record, written in an editor with bold, italic, headings,
   subheadings, bulleted lists, numbered lists, and quotes
-- A record page shaped like a ring notebook (a cover, the note, and scraps
+- A record page shaped like a ring notebook (a cover and the note
   on separate pages; a spread on desktop and one page on phones,
   turned with buttons, arrow keys, or a swipe)
 - Create and edit screens with two spreads:
-  viewing and film details, then the note and scraps
+  viewing and film details, then the note
 
 ### Finding Records
 
