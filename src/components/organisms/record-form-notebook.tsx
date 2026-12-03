@@ -164,20 +164,22 @@ export function RecordFormNotebook({
             type="button"
             variant="outline"
             onClick={onBack}
-            className="flex-1"
+            className="h-12 flex-1 font-semibold text-[15px]"
           >
             <ChevronLeft aria-hidden />
             {dict.back}
           </Button>
         )}
         {lastPage ? (
-          <Fragment key="save">{saveButton("flex-1 text-[15px]")}</Fragment>
+          <Fragment key="save">
+            {saveButton("h-12 flex-1 font-semibold text-[15px]")}
+          </Fragment>
         ) : (
           <Button
             key="next"
             type="button"
             onClick={onNext}
-            className="flex-1 text-[15px]"
+            className="h-12 flex-1 font-semibold text-[15px]"
           >
             {dict.next}
             <ChevronRight aria-hidden />

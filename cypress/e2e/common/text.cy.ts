@@ -170,7 +170,7 @@ for (const [lang, t] of locales) {
     it("メールアドレスの変更の案内と、変更が済んだ画面", () => {
       cy.register().then(({ email, password }) => {
         const newEmail = `text-${lang}-${email}`;
-        cy.visit(`/${lang}/account`);
+        cy.visit(`/${lang}/account?section=email`);
         cy.get("#email").clear().type(newEmail);
         cy.get("#emailPassword").type(password);
         cy.contains("form", t.account.emailTitle)
@@ -192,7 +192,7 @@ for (const [lang, t] of locales) {
     it("変更先のアドレスがほかの人に使われていたとき", () => {
       cy.register().then(({ password }) => {
         const other = newAccount(`taken${lang}`);
-        cy.visit(`/${lang}/account`);
+        cy.visit(`/${lang}/account?section=email`);
         cy.get("#email").clear().type(other.email);
         cy.get("#emailPassword").type(password);
         cy.contains("form", t.account.emailTitle)
@@ -399,10 +399,6 @@ for (const [lang, t] of locales) {
       it("記録の詳細", () => {
         cy.visit(`/${lang}/records/1`);
         shows(
-          t.recordDetail.watchedAt,
-          t.recordDetail.platform,
-          t.recordDetail.score,
-          t.recordDetail.moodTags,
           t.recordDetail.movieInfo,
           t.recordDetail.released,
           t.recordDetail.production,
@@ -542,19 +538,23 @@ for (const [lang, t] of locales) {
           t.account.title,
           t.account.notice,
           t.account.username,
-          t.account.email,
           t.account.usernameTitle,
+          t.account.usernameDescription,
           t.account.emailTitle,
           t.account.passwordTitle,
-          t.account.currentPassword,
-          t.account.currentPasswordHint,
-          t.account.newPassword,
-          t.account.passwordHint,
+          t.account.languageTitle,
+          t.account.exportTitle,
           t.account.save,
-          t.account.withdrawTitle,
-          t.account.withdrawDescription,
           t.account.withdrawAction,
         );
+        cy.visit(`/${lang}/account?section=password`);
+        shows(
+          t.account.currentPassword,
+          t.account.newPassword,
+          t.account.passwordHint,
+        );
+        cy.visit(`/${lang}/account?section=email`);
+        shows(t.account.email, t.account.currentPasswordHint);
         cy.contains("button", t.account.withdrawAction).click();
         cy.get("[role=alertdialog]").within(() => {
           shows(

@@ -31,7 +31,7 @@ export function StarInput({
       role="radiogroup"
       aria-label={label}
       aria-invalid={invalid || undefined}
-      className="flex text-primary"
+      className="flex h-9 items-center text-primary"
       onMouseLeave={() => setHover(0)}
     >
       {[1, 2, 3, 4, 5].map((score) => (

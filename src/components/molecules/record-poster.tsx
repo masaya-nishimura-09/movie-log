@@ -14,12 +14,12 @@ type RecordPosterProps = {
 
 function PosterPlaceholder({ label }: { label: string }) {
   return (
-    <div className="flex h-full items-center justify-center bg-header">
+    <div className="flex h-full items-center justify-center bg-(--sage) dark:bg-(--navy)">
       <BrandShape
         shapes={markShapes}
         label={label}
-        ringClassName="fill-primary/60"
-        glyphClassName="fill-foreground/20"
+        ringClassName="fill-(--brown)/60"
+        glyphClassName="fill-(--navy)/20 dark:fill-(--beige)/20"
         className="w-3/5"
       />
     </div>

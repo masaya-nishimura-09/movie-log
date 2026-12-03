@@ -76,7 +76,7 @@ export function ResetPasswordForm({
         <h1 className="font-bold font-display text-foreground text-lg leading-7">
           {dict.title}
         </h1>
-        <p className="text-muted-foreground text-xs">
+        <p className="mt-1.5 text-muted-foreground text-xs leading-5.5!">
           {phrases(dict.description)}
         </p>
       </div>

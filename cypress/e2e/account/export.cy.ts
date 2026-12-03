@@ -8,9 +8,9 @@ describe("データの書き出し", () => {
     cy.register();
     const title = `E2E 書き出し ${Date.now()}`;
     cy.createRecord(title);
-    cy.visit("/ja/account");
+    cy.visit("/ja/account?section=export");
     cy.contains("h2", account.exportTitle).should("be.visible");
-    cy.intercept({ method: "POST", url: "/ja/account" }, (req) => {
+    cy.intercept({ method: "POST", pathname: "/ja/account" }, (req) => {
       req.on("response", (res) => {
         res.setDelay(1500);
       });
@@ -45,7 +45,7 @@ describe("データの書き出し", () => {
     cy.contains("button", ja.recordForm.save).click();
     cy.location("pathname").should("match", /^\/ja\/records\/\d+$/);
     cy.createRecord(`E2E ノートなし ${Date.now()}`);
-    cy.visit("/ja/account");
+    cy.visit("/ja/account?section=export");
     cy.contains("button", account.exportNotesAction).click();
     const today = new Date().toLocaleDateString("sv-SE");
     cy.readFile(

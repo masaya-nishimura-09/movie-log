@@ -24,8 +24,7 @@ export default async function CommercePage() {
       updated={legal.updated}
       contactLabel={legal.contactLabel}
       contactHref={`/${lang}/contact`}
-      backLabel={legal.back}
-      backHref={`/${lang}/about`}
+      layout="table"
     />
   );
 }

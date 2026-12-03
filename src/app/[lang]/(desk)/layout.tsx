@@ -1,7 +1,15 @@
-export default function DeskLayout({ children }: LayoutProps<"/[lang]">) {
+import { CoverScreen } from "@/components/organisms/cover-screen";
+import { getDictionary, getLocale } from "@/i18n/get-dictionary";
+
+export default async function DeskLayout({ children }: LayoutProps<"/[lang]">) {
+  const [lang, dict] = await Promise.all([getLocale(), getDictionary()]);
   return (
-    <main className="flex flex-1 flex-col items-center justify-center bg-background px-4 py-8 md:py-12">
+    <CoverScreen
+      homeHref={`/${lang}`}
+      brandName={dict.brand.name}
+      mobileLogo={false}
+    >
       {children}
-    </main>
+    </CoverScreen>
   );
 }

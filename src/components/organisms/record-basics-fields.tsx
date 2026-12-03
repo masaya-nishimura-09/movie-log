@@ -91,7 +91,7 @@ export function RecordBasicsFields({
           {error("posterUrl") && (
             <p
               role="alert"
-              className="mt-1 w-23 text-destructive-foreground text-xs leading-4 lg:w-38"
+              className="mt-1 w-26 text-destructive-foreground text-xs leading-4 lg:w-38"
             >
               {error("posterUrl")}
             </p>
@@ -157,7 +157,7 @@ export function RecordBasicsFields({
                   onValueChange={setWatchedAt}
                   lang={lang}
                 />
-                <div className="flex h-7 items-center gap-1.5">
+                <div className="flex h-9 items-center gap-1.5">
                   {quickDates.map((quick) => (
                     <button
                       key={quick.label}
@@ -189,11 +189,11 @@ export function RecordBasicsFields({
           </div>
         </div>
       </div>
-      <div className="mt-7 flex flex-col gap-7">
+      <div className="mt-7 flex flex-col">
         <NotebookField
           label={dict.platform}
           error={error("platform")}
-          labelWidth="sm"
+          labelWidth="md"
           {...required}
         >
           <ChoicePicker
@@ -213,7 +213,7 @@ export function RecordBasicsFields({
         <NotebookField
           label={dict.moodTags}
           error={error("moodTags")}
-          labelWidth="sm"
+          labelWidth="md"
         >
           <ChoicePicker
             name="moodTags"

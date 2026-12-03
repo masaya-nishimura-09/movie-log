@@ -26,8 +26,8 @@
     ],
     "note": {
       "title": "ポスターの隣に、その映画のノート。",
-      "text": "鑑賞日や雰囲気と同じページに、書いたノートが並びます。写真も、ノートの段落のあいだに1本につき10枚まで入れられます。",
-      "alt": "ノートの続きと、パンフレットやチラシの写真を貼ったスクラップのページ"
+      "text": "鑑賞日や雰囲気と同じページに、書いたノートが並びます。写真も、ノートの段落のあいだに、1本につき10枚まで入れられます。",
+      "alt": "ノートの続きと、段落のあいだに入れた写真"
     },
     "recommend": {
       "title": "「Netflix で観られる、感動する映画ない？」",
@@ -554,10 +554,7 @@
     "delete": "削除",
     "releaseYear": "{year}年",
     "runtime": "{minutes}分",
-    "watchedAt": "観た日",
-    "platform": "観た場所",
     "createdAt": "記録",
-    "moodTags": "雰囲気",
     "attachmentOpen": "添付 {number} を開く",
     "overview": "あらすじ",
     "attachmentClose": "閉じる",
@@ -566,7 +563,6 @@
     "attachmentPosition": "{number} / {total}",
     "attachmentPrev": "前の画像",
     "attachmentNext": "次の画像",
-    "score": "スコア",
     "scoreValue": "5点中{score}点",
     "moodSeparator": "・",
     "movieInfo": "映画情報",
@@ -710,7 +706,6 @@
     "passwordHint": "8〜72文字",
     "save": "保存",
     "saving": "保存中",
-    "withdrawTitle": "退会",
     "withdrawDescription": "記録、ノート、添付画像をすべて削除します。削除すると元に戻せません。",
     "withdrawAction": "退会する",
     "withdrawConfirmTitle": "退会の確認",
@@ -726,6 +721,7 @@
     "saved": "保存しました",
     "withdrawFailed": "退会できませんでした。時間をおいてやり直してください",
     "exportTitle": "データの書き出し",
+    "exportFormats": "CSV ・ Markdown",
     "exportDescription": "記録はCSVファイルで書き出します。ノートは記録ごとにMarkdownファイルにし、ZIPにまとめて書き出します。",
     "exportAction": "記録をCSVで書き出す",
     "exporting": "書き出し中",

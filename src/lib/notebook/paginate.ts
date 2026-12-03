@@ -11,7 +11,9 @@ export function paginate(blocks: BlockSize[], capacity: number): number[][] {
   blocks.forEach((block, index) => {
     const next = blocks[index + 1];
     const needed =
-      block.keepWithNext && next ? block.advance + next.height : block.height;
+      block.keepWithNext && next
+        ? Math.max(block.height, block.advance + next.height)
+        : block.height;
     if (page.length > 0 && used + needed > capacity) {
       pages.push(page);
       page = [];

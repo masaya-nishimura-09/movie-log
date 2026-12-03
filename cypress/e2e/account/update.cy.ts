@@ -17,14 +17,41 @@ function section(title: string) {
 }
 
 describe("アカウント設定", () => {
-  it("今の表示名とメールアドレスが入った状態で開く", () => {
+  it("一覧に今の表示名とメールアドレスを出し、表示名の欄を開いた状態で開く", () => {
     cy.login();
     cy.visit("/ja/account");
+    cy.contains("nav a", account.usernameTitle).should(
+      "contain.text",
+      "Demo User",
+    );
+    cy.contains("nav a", account.emailTitle).should(
+      "contain.text",
+      demoAccount.email,
+    );
     cy.get("#username").should("have.value", "Demo User");
+    cy.get("#email").should("not.exist");
+  });
+
+  it("一覧から項目を選ぶと、その項目の欄を開く", () => {
+    cy.login();
+    cy.visit("/ja/account");
+    cy.contains("nav a", account.emailTitle).click();
+    cy.location("search").should("eq", "?section=email");
+    cy.contains("nav a", account.emailTitle).should(
+      "have.attr",
+      "aria-current",
+      "page",
+    );
     cy.get("#email").should("have.value", demoAccount.email);
     cy.get("#emailPassword").should("have.value", "");
+    cy.contains("nav a", account.passwordTitle).click();
+    cy.location("search").should("eq", "?section=password");
     cy.get("#oldPassword").should("have.value", "");
     cy.get("#newPassword").should("have.value", "");
+    cy.contains("nav a", account.languageTitle).click();
+    cy.contains("label", "English").should("be.visible");
+    cy.contains("nav a", account.exportTitle).click();
+    cy.contains("button", account.exportAction).should("be.visible");
   });
 
   it("表示名を変えて保存すると、保存したことを表示する", () => {
@@ -51,7 +78,7 @@ describe("アカウント設定", () => {
 
   it("メールアドレスを変えて保存すると、確認メールを送ったと表示し、アドレスは今のままにする", () => {
     cy.register().then(({ email, password }) => {
-      cy.visit("/ja/account");
+      cy.visit("/ja/account?section=email");
       cy.get("#email").clear().type(`new-${email}`);
       cy.get("#emailPassword").type(password);
       section(account.emailTitle).contains("button", account.save).click();
@@ -76,7 +103,7 @@ describe("アカウント設定", () => {
   it("新しいアドレスの確認が済むと切り替わり、新しいアドレスでログインできる", () => {
     cy.register().then(({ email, password }) => {
       const newEmail = `new-${email}`;
-      cy.visit("/ja/account");
+      cy.visit("/ja/account?section=email");
       cy.get("#email").clear().type(newEmail);
       cy.get("#emailPassword").type(password);
       section(account.emailTitle).contains("button", account.save).click();
@@ -86,6 +113,7 @@ describe("アカウント設定", () => {
       cy.contains("h1", ja.verifyEmailChange.doneTitle).should("be.visible");
       cy.contains("a", ja.verifyEmailChange.toAccount).click();
       cy.location("pathname").should("eq", "/ja/account");
+      cy.location("search").should("eq", "?section=email");
       cy.get("#email").should("have.value", newEmail);
 
       cy.clearCookies();
@@ -98,7 +126,7 @@ describe("アカウント設定", () => {
 
   it("現在のパスワードが違うと、メールアドレスを変えられない", () => {
     cy.register().then(() => {
-      cy.visit("/ja/account");
+      cy.visit("/ja/account?section=email");
       cy.get("#email").clear().type("other@example.com");
       cy.get("#emailPassword").type("wrong-password");
       section(account.emailTitle).contains("button", account.save).click();
@@ -111,7 +139,7 @@ describe("アカウント設定", () => {
 
   it("ほかの人が使っているアドレスでも、確認メールを送ったと表示する", () => {
     cy.register().then(({ email, password }) => {
-      cy.visit("/ja/account");
+      cy.visit("/ja/account?section=email");
       cy.get("#email").clear().type(demoAccount.email);
       cy.get("#emailPassword").type(password);
       section(account.emailTitle).contains("button", account.save).click();
@@ -128,7 +156,7 @@ describe("アカウント設定", () => {
 
   it("メールアドレスの形式が正しくないと、エラーを表示する", () => {
     cy.login();
-    cy.visit("/ja/account");
+    cy.visit("/ja/account?section=email");
     cy.get("#email").clear().type("not-an-email");
     cy.get("#emailPassword").type("short");
     section(account.emailTitle).contains("button", account.save).click();
@@ -139,7 +167,7 @@ describe("アカウント設定", () => {
   it("パスワードを変えると、新しいパスワードでログインできる", () => {
     cy.register().then(({ email, password }) => {
       const newPassword = "new-password-456";
-      cy.visit("/ja/account");
+      cy.visit("/ja/account?section=password");
       cy.get("#oldPassword").type(password);
       cy.get("#newPassword").type(newPassword);
       section(account.passwordTitle).contains("button", account.save).click();
@@ -157,7 +185,7 @@ describe("アカウント設定", () => {
 
   it("現在のパスワードが違うと、パスワードを変えられない", () => {
     cy.register().then(() => {
-      cy.visit("/ja/account");
+      cy.visit("/ja/account?section=password");
       cy.get("#oldPassword").type("wrong-password");
       cy.get("#newPassword").type("new-password-456");
       section(account.passwordTitle).contains("button", account.save).click();
@@ -170,7 +198,7 @@ describe("アカウント設定", () => {
 
   it("パスワードの形式が正しくないと、項目ごとにエラーを表示する", () => {
     cy.login();
-    cy.visit("/ja/account");
+    cy.visit("/ja/account?section=password");
     cy.get("#oldPassword").type("short");
     cy.get("#newPassword").type("short");
     section(account.passwordTitle).contains("button", account.save).click();
@@ -188,8 +216,8 @@ describe("アカウント設定", () => {
 
   it("言語を English にすると、切り替えるあいだ Loading を出し、英語のアカウント設定に移る", () => {
     cy.login();
-    cy.visit("/ja/account");
-    cy.intercept("POST", "/ja/account", (req) => {
+    cy.visit("/ja/account?section=language");
+    cy.intercept({ method: "POST", pathname: "/ja/account" }, (req) => {
       req.on("response", (res) => {
         res.setDelay(1000);
       });
@@ -197,6 +225,7 @@ describe("アカウント設定", () => {
     cy.contains("label", "English").click();
     cy.contains("output", "Loading...").should("be.visible");
     cy.location("pathname").should("eq", "/en/account");
+    cy.location("search").should("eq", "?section=language");
     cy.contains("h1", en.account.title).should("be.visible");
     cy.contains("output", "Loading...").should("not.exist");
   });

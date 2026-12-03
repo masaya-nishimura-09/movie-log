@@ -10,21 +10,23 @@ export default async function NotFound() {
 
   return (
     <CoverScreen homeHref={`/${lang}`} brandName={dict.brand.name}>
-      <div
-        aria-hidden="true"
-        className="font-bold font-display text-[44px] text-primary leading-14"
-      >
-        404
+      <div className="flex flex-col items-center text-center">
+        <div
+          aria-hidden="true"
+          className="font-bold font-display text-[44px] text-primary leading-14!"
+        >
+          404
+        </div>
+        <h1 className="mt-2 font-bold font-display text-lg leading-7">
+          {dict.notFound.title}
+        </h1>
+        <p className="mt-1.5 text-[13px] text-foreground-sub leading-6!">
+          {phrases(dict.notFound.description)}
+        </p>
       </div>
-      <h1 className="font-bold font-display text-lg leading-7">
-        {dict.notFound.title}
-      </h1>
-      <p className="text-[13px] text-foreground-sub leading-7">
-        {phrases(dict.notFound.description)}
-      </p>
       <Link
         href={`/${lang}/records`}
-        className={cn(buttonVariants(), "my-1.5 w-full")}
+        className={cn(buttonVariants({ size: "lg" }), "mt-6 w-full")}
       >
         {dict.notFound.action}
       </Link>

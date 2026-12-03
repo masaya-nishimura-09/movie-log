@@ -4,7 +4,6 @@ import { LoaderCircle, Plus, X } from "lucide-react";
 import Image from "next/image";
 import { type DragEvent, useState, useTransition } from "react";
 import type { ActionResult } from "@/actions/action-result";
-import { MaskingTape } from "@/components/atoms/masking-tape";
 import { phrases } from "@/components/atoms/phrases";
 import { cn } from "@/lib/style/cn";
 import { posterContentTypes } from "@/schemas/media/media";
@@ -56,16 +55,15 @@ export function PosterPicker({
     <div className="flex flex-col">
       <input type="hidden" name={name} value={url} />
       {url ? (
-        <div className="relative h-34.5 w-23 lg:h-56 lg:w-38">
+        <div className="relative h-39 w-26 lg:h-56 lg:w-38">
           <Image
             src={url}
             alt=""
             fill
             sizes="152px"
             unoptimized={!url.startsWith("https://image.tmdb.org/")}
-            className="object-cover shadow-[0_6px_14px_rgb(10_41_71/0.2)] lg:shadow-[0_10px_20px_rgb(10_41_71/0.2)]"
+            className="object-cover shadow-[0_0_0_0.5px_rgb(10_41_71/0.14)]"
           />
-          <MaskingTape className="-top-2 h-4 w-14 lg:-top-2.5 lg:h-5.5 lg:w-20" />
           <button
             type="button"
             aria-label={dict.posterRemove}
@@ -84,7 +82,7 @@ export function PosterPicker({
           }}
           onDragLeave={() => setDragging(false)}
           onDrop={onDrop}
-          className="relative flex h-34.5 w-23 cursor-pointer flex-col items-center justify-center gap-1 bg-white p-1.5 text-center shadow-[0_6px_14px_rgb(10_41_71/0.12)] has-focus-visible:ring-2 has-focus-visible:ring-ring lg:h-56 lg:w-38 lg:p-2"
+          className="relative flex h-39 w-26 cursor-pointer flex-col items-center justify-center gap-1 p-1.5 text-center has-focus-visible:ring-2 has-focus-visible:ring-ring lg:h-56 lg:w-38 lg:p-2"
         >
           <span
             className={cn(
@@ -93,7 +91,7 @@ export function PosterPicker({
                 ? "border-destructive"
                 : dragging
                   ? "border-primary bg-[rgb(139_94_60/0.06)]"
-                  : "border-[rgb(10_41_71/0.3)]",
+                  : "border-[rgb(10_41_71/0.35)]",
             )}
           />
           <span className="relative grid size-6.5 place-items-center rounded-full bg-[rgb(139_94_60/0.12)] text-primary lg:size-9">
@@ -109,7 +107,6 @@ export function PosterPicker({
           <span className="relative hidden text-paper-muted text-xs lg:block">
             {dict.posterDrop}
           </span>
-          <MaskingTape className="-top-2 h-4 w-14 lg:-top-2.5 lg:h-5.5 lg:w-20" />
           <input
             type="file"
             data-field={name}
@@ -126,7 +123,7 @@ export function PosterPicker({
       {failed && (
         <p
           role="alert"
-          className="mt-1 w-23 text-destructive-foreground text-xs leading-4 lg:w-38"
+          className="mt-1 w-26 text-destructive-foreground text-xs leading-4 lg:w-38"
         >
           {dict.posterUploadError}
         </p>

@@ -30,7 +30,7 @@ export function CoverTexture() {
             y="9"
             rx="12"
             className="h-[calc(100%-18px)] w-[calc(100%-18px)]"
-            stroke="#d9b48a"
+            stroke="rgb(255 236 210 / 0.22)"
             strokeOpacity="0.6"
             strokeWidth="1.6"
             strokeDasharray="5 4"

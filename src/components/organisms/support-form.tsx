@@ -10,7 +10,7 @@ import { FormField } from "@/components/molecules/form-field";
 import { useFormSubmit } from "@/hooks/use-form-submit";
 import type { Dictionary } from "@/i18n/get-dictionary";
 import { cn } from "@/lib/style/cn";
-import { formStack, penInput } from "@/lib/style/paper";
+import { formStack } from "@/lib/style/paper";
 import { dictMessage } from "@/lib/text/dict-message";
 import { interpolate } from "@/lib/text/interpolate";
 import { customChoice, supportPresetAmounts } from "@/schemas/support/support";
@@ -30,11 +30,7 @@ export function SupportForm({ action, dict }: SupportFormProps) {
     dictMessage(dict, failure?.errors?.[name]?.[0]);
 
   return (
-    <form
-      onSubmit={submit}
-      noValidate
-      className={cn(formStack, "mt-6 text-left", penInput)}
-    >
+    <form onSubmit={submit} noValidate className={cn(formStack, "mt-6")}>
       {failure && !failure.errors && (
         <FormAlert>
           {dictMessage(dict, failure.messageKey) ?? dict.unexpectedError}
@@ -42,11 +38,11 @@ export function SupportForm({ action, dict }: SupportFormProps) {
       )}
       <fieldset className="flex flex-col">
         <legend className="sr-only">{dict.amountLabel}</legend>
-        <div className="grid grid-cols-2 gap-y-2.5">
+        <div className="grid grid-cols-2 gap-2.5">
           {[...supportPresetAmounts.map(String), customChoice].map((value) => (
             <label
               key={value}
-              className="group relative flex h-11.5 cursor-pointer items-center justify-center font-bold font-display text-base text-paper-ink has-focus-visible:rounded-md has-focus-visible:ring-2 has-focus-visible:ring-ring"
+              className="flex h-11 cursor-pointer items-center justify-center rounded-[10px] font-semibold text-[15px] text-paper-ink shadow-[inset_0_0_0_1px_rgb(10_41_71/0.22)] has-checked:bg-(--navy) has-checked:text-(--beige) has-checked:shadow-none has-focus-visible:ring-2 has-focus-visible:ring-ring"
             >
               <input
                 type="radio"
@@ -56,29 +52,11 @@ export function SupportForm({ action, dict }: SupportFormProps) {
                 onChange={() => setChoice(value)}
                 className="sr-only"
               />
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 120 50"
-                preserveAspectRatio="none"
-                fill="none"
-                className="absolute inset-x-2 -inset-y-0.5 h-[calc(100%+4px)] w-[calc(100%-16px)] opacity-0 group-has-checked:opacity-100"
-              >
-                <path
-                  d="M18 30 C 14 12, 60 4, 96 10 C 118 14, 116 38, 84 44 C 52 50, 12 44, 10 28 C 9 20, 22 13, 34 11"
-                  stroke="#1d3f66"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                  pathLength="1"
-                  className="[stroke-dasharray:1] group-has-checked:animate-[ink-circle_450ms_ease-out] motion-reduce:animate-none"
-                />
-              </svg>
-              <span className="relative">
-                {value === customChoice
-                  ? dict.custom
-                  : interpolate(dict.amount, {
-                      amount: Number(value).toLocaleString("ja-JP"),
-                    })}
-              </span>
+              {value === customChoice
+                ? dict.custom
+                : interpolate(dict.amount, {
+                    amount: Number(value).toLocaleString("ja-JP"),
+                  })}
             </label>
           ))}
         </div>
@@ -108,12 +86,13 @@ export function SupportForm({ action, dict }: SupportFormProps) {
           />
         </FormField>
       )}
-      <p className="text-center text-[11px] text-paper-muted leading-5">
+      <p className="mt-3 text-muted-foreground text-xs leading-5!">
         {phrases(dict.stripeNote)}
       </p>
       <Button
         type="submit"
         size="lg"
+        className="mt-4!"
         pending={pending}
         pendingLabel={dict.submitting}
       >

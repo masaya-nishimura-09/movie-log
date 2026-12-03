@@ -1,6 +1,6 @@
 import type { ReactNode, Ref } from "react";
 import { cn } from "@/lib/style/cn";
-import { ruledLines } from "@/lib/style/paper";
+import { paperDots } from "@/lib/style/paper";
 
 type Side = "left" | "right" | "single" | "auto-left" | "auto-right";
 
@@ -39,21 +39,21 @@ const styles: Record<
   left: {
     page: "h-175 flex-1 basis-0 rounded-[2px]",
     edge: leftEdge,
-    scroll: "px-12 pt-15.5 pb-12.5",
+    scroll: "px-12 pt-15.5 pb-11",
     measure: "inset-x-12",
     footer: "right-12 bottom-4.5 left-12 justify-between",
   },
   right: {
     page: "h-175 flex-1 basis-0 rounded-[2px]",
     edge: rightEdge,
-    scroll: "px-12 pt-15.5 pb-12.5",
+    scroll: "px-12 pt-15.5 pb-11",
     measure: "inset-x-12",
     footer: "right-12 bottom-4.5 left-12 justify-end",
   },
   "auto-left": {
     page: "h-full rounded-[3px] lg:h-175 lg:flex-1 lg:basis-0 lg:rounded-[2px]",
     edge: `hidden lg:block ${leftEdge}`,
-    scroll: "pt-8.5 pr-4.5 pb-7 pl-7.5 lg:px-12 lg:pt-15.5 lg:pb-12.5",
+    scroll: "pt-8.5 pr-4.5 pb-7 pl-7.5 lg:px-12 lg:pt-15.5 lg:pb-11",
     measure: "right-4.5 left-7.5 lg:inset-x-12",
     footer:
       "right-4 bottom-2 left-7.5 justify-end lg:right-12 lg:bottom-4.5 lg:left-12 lg:justify-between",
@@ -61,7 +61,7 @@ const styles: Record<
   "auto-right": {
     page: "h-full rounded-[3px] lg:h-175 lg:flex-1 lg:basis-0 lg:rounded-[2px]",
     edge: `hidden lg:block ${rightEdge}`,
-    scroll: "pt-8.5 pr-4.5 pb-7 pl-7.5 lg:px-12 lg:pt-15.5 lg:pb-12.5",
+    scroll: "pt-8.5 pr-4.5 pb-7 pl-7.5 lg:px-12 lg:pt-15.5 lg:pb-11",
     measure: "right-4.5 left-7.5 lg:inset-x-12",
     footer:
       "right-4 bottom-2 left-7.5 justify-end lg:right-12 lg:bottom-4.5 lg:left-12",
@@ -103,7 +103,7 @@ export function NotebookPage({
         data-slot="page-body"
         className={cn(
           "relative min-h-0 flex-1 overflow-y-auto",
-          ruledLines,
+          paperDots,
           style.scroll,
         )}
       >

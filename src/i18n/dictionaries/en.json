@@ -27,7 +27,7 @@
     "note": {
       "title": "Your note, right next to the poster.",
       "text": "The note you wrote sits on the same page as the date and mood. You can also place up to 10 photos between its paragraphs for each film.",
-      "alt": "The rest of the note, and a scrap page with photos of a pamphlet and flyers"
+      "alt": "The rest of the note, with a photo placed between its paragraphs"
     },
     "recommend": {
       "title": "“Anything moving on Netflix?”",
@@ -556,10 +556,7 @@
     "delete": "Delete",
     "releaseYear": "{year}",
     "runtime": "{minutes} min",
-    "watchedAt": "Watched",
-    "platform": "Where",
     "createdAt": "Logged",
-    "moodTags": "Mood",
     "attachmentOpen": "Open attachment {number}",
     "overview": "Synopsis",
     "attachmentClose": "Close",
@@ -568,7 +565,6 @@
     "attachmentPosition": "{number} / {total}",
     "attachmentPrev": "Previous image",
     "attachmentNext": "Next image",
-    "score": "Score",
     "scoreValue": "{score} out of 5",
     "moodSeparator": ", ",
     "movieInfo": "Film info",
@@ -712,7 +708,6 @@
     "passwordHint": "8 to 72 characters",
     "save": "Save changes",
     "saving": "Saving",
-    "withdrawTitle": "Delete account",
     "withdrawDescription": "All your records, notes and attachments will be deleted. This cannot be undone.",
     "withdrawAction": "Delete account",
     "withdrawConfirmTitle": "Delete your account?",
@@ -728,6 +723,7 @@
     "saved": "Saved",
     "withdrawFailed": "Couldn't delete your account. Please try again later",
     "exportTitle": "Export data",
+    "exportFormats": "CSV ・ Markdown",
     "exportDescription": "Exports your film log as a CSV file, and each record's note as a Markdown file bundled in a ZIP.",
     "exportAction": "Export the film log as CSV",
     "exporting": "Exporting",

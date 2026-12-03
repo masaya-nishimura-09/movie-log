@@ -41,6 +41,7 @@ describe("スマホの画面での操作", () => {
     cy.contains("button:visible", form.next).click();
     cy.get("[role=textbox]").click().type("スマホで編集");
     cy.contains("button:visible", form.saveChanges).click();
+    cy.location("pathname").should("match", /^\/ja\/records\/\d+$/);
     cy.turnNotebookTo("スマホで編集");
     cy.contains("スマホで編集").should("be.visible");
 
@@ -53,6 +54,8 @@ describe("スマホの画面での操作", () => {
     cy.register().then(({ username }) => {
       cy.get(`[aria-label="${ja.header.accountMenu}"]`).click();
       cy.contains("[role=menuitem]", ja.header.account).click();
+      cy.contains("a:visible", ja.account.usernameTitle).click();
+      cy.location("search").should("eq", "?section=username");
       cy.get("#username").clear().type(`${username}-mobile`);
       cy.contains("section h2", ja.account.usernameTitle)
         .closest("section")

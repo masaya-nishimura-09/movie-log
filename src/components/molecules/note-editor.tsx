@@ -210,12 +210,12 @@ export function NoteEditor({
 
   return (
     <div className="flex h-full min-h-56 flex-col">
-      <div className="flex flex-col items-start gap-x-2 lg:h-7 lg:flex-row lg:items-center lg:justify-between">
+      <div className="flex flex-col">
         {heading}
         <div
           role="toolbar"
           aria-label={dict.toolbar}
-          className="flex h-7 items-center rounded-lg bg-[rgb(10_41_71/0.05)] px-0.5"
+          className="mt-2 flex h-7 items-center self-start rounded-lg bg-[rgb(10_41_71/0.05)] px-0.5"
         >
           {tools.map(({ key, label, Icon, run }) => (
             <button
@@ -260,7 +260,7 @@ export function NoteEditor({
       </div>
       <div
         className={cn(
-          "mt-7 flex-1 bg-[linear-gradient(to_bottom,transparent_21px,var(--paper-line)_21px,var(--paper-line)_22px,transparent_22px)] bg-size-[100%_28px] bg-local",
+          "mt-7 flex-1",
           invalid && "rounded-sm ring-1 ring-destructive",
         )}
       >

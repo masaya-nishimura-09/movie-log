@@ -33,7 +33,7 @@ type ChoicePickerProps = {
 };
 
 export const pickerChip =
-  "inline-flex h-5.5 shrink-0 items-center rounded-full bg-(--sage) px-2 text-(--navy) text-xs leading-5.5 lg:h-6 lg:px-2.5";
+  "inline-flex h-6 shrink-0 items-center rounded-full bg-(--sage) px-2.5 text-(--navy) text-xs leading-6";
 
 export function ChoicePicker({
   id,
@@ -69,7 +69,7 @@ export function ChoicePicker({
   };
 
   const triggerClass = cn(
-    "flex h-7 w-full min-w-0 items-center justify-between gap-1.5 px-0.5 text-left text-[13px] outline-none focus-visible:border-primary lg:text-sm",
+    "flex h-9 w-full min-w-0 items-center justify-between gap-1.5 px-0.5 text-left text-sm outline-none focus-visible:border-primary",
     notebookLine,
   );
   const triggerContent: ReactNode = (
@@ -77,7 +77,7 @@ export function ChoicePicker({
       {selected.length === 0 ? (
         <span className="truncate text-[#a8a397]">{placeholder}</span>
       ) : multiple ? (
-        <span className="flex min-w-0 gap-1 overflow-hidden lg:gap-1.5">
+        <span className="flex min-w-0 gap-1.5 overflow-hidden">
           {selected.map((option) => (
             <span key={option.value} className={pickerChip}>
               {option.label}
@@ -106,10 +106,10 @@ export function ChoicePicker({
             aria-pressed={checked}
             onClick={() => toggle(option.value)}
             className={cn(
-              "h-8 whitespace-nowrap rounded-full px-3 text-(--navy) text-[13px] outline-none focus-visible:ring-2 focus-visible:ring-ring",
+              "h-8 whitespace-nowrap rounded-full px-3 text-[13px] outline-none focus-visible:ring-2 focus-visible:ring-ring",
               checked
-                ? "bg-(--sage) shadow-[inset_0_0_0_1.5px_var(--brown)]"
-                : "bg-[rgb(10_41_71/0.05)] hover:bg-[rgb(10_41_71/0.09)]",
+                ? "bg-(--navy) text-(--beige) dark:bg-(--beige) dark:text-(--navy)"
+                : "bg-[rgb(10_41_71/0.06)] text-(--navy) hover:bg-[rgb(10_41_71/0.1)] dark:bg-[rgb(243_228_201/0.08)] dark:text-(--beige) dark:hover:bg-[rgb(243_228_201/0.14)]",
             )}
           >
             {option.label}
@@ -136,7 +136,7 @@ export function ChoicePicker({
         <SheetContent
           side="bottom"
           closeLabel={closeLabel}
-          className="max-h-[80dvh] gap-0 rounded-t-[20px] bg-[#fffdf8] p-4.5 pb-[calc(1.5rem+env(safe-area-inset-bottom))] text-(--navy)"
+          className="max-h-[80dvh] gap-0 rounded-t-[20px] bg-paper p-4.5 pb-[calc(1.5rem+env(safe-area-inset-bottom))] text-(--navy) dark:bg-[#213a54] dark:text-(--beige)"
         >
           <SheetTitle className="mb-3 font-bold text-[15px]">
             {title}
@@ -153,7 +153,7 @@ export function ChoicePicker({
       <PopoverTrigger {...triggerProps}>{triggerContent}</PopoverTrigger>
       <PopoverContent
         align="start"
-        className="relative w-[min(36rem,calc(100vw-2rem))] gap-0 rounded-[14px] bg-[#fffdf8] p-4.5 pt-4.5 pb-3.5 text-(--navy) shadow-[0_18px_40px_rgb(10_41_71/0.22),0_0_0_1px_rgb(10_41_71/0.06)] ring-0"
+        className="relative w-[min(36rem,calc(100vw-2rem))] gap-0 rounded-[14px] bg-paper p-4.5 pt-4.5 pb-3.5 text-(--navy) shadow-[0_18px_40px_rgb(10_41_71/0.22),0_0_0_1px_rgb(10_41_71/0.06)] ring-0 dark:bg-[#213a54] dark:text-(--beige) dark:shadow-[0_18px_40px_rgb(10_41_71/0.22),0_0_0_1px_rgb(243_228_201/0.08)]"
       >
         {header}
         <button

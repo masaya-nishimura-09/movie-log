@@ -8,7 +8,7 @@ type NotebookFieldProps = {
   required?: boolean;
   requiredLabel?: string;
   error?: string;
-  labelWidth?: "sm" | "md";
+  labelWidth?: "sm" | "md" | "lg";
   className?: string;
   children: ReactNode;
 };
@@ -19,18 +19,22 @@ export function NotebookField({
   required,
   requiredLabel,
   error,
-  labelWidth = "md",
+  labelWidth = "lg",
   className,
   children,
 }: NotebookFieldProps) {
   const LabelTag = htmlFor ? "label" : "span";
   return (
-    <div className={cn("flex items-start gap-2", className)}>
+    <div className={cn("flex min-h-9 items-start gap-2", className)}>
       <LabelTag
         htmlFor={htmlFor}
         className={cn(
-          "shrink-0 font-semibold text-xs leading-7",
-          labelWidth === "sm" ? "w-16 lg:w-21" : "w-16 lg:w-21.5",
+          "shrink-0 whitespace-nowrap font-semibold text-xs leading-9",
+          {
+            sm: "w-18",
+            md: "w-18 lg:w-21.5",
+            lg: "w-21.5",
+          }[labelWidth],
           error ? "text-destructive-foreground" : "text-paper-label",
         )}
       >
@@ -50,9 +54,11 @@ export function NotebookField({
         {error && (
           <p
             role="alert"
-            className="flex items-center gap-1.5 text-destructive-foreground text-xs leading-7"
+            className="flex items-start gap-1.5 pt-1.5 pb-1 text-destructive-foreground text-xs leading-4.5"
           >
-            <CircleAlert className="size-3.25 shrink-0" aria-hidden />
+            <span className="flex h-4.5 shrink-0 items-center">
+              <CircleAlert className="size-3.25" aria-hidden />
+            </span>
             {error}
           </p>
         )}

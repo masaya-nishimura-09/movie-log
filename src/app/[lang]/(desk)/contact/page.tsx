@@ -23,9 +23,7 @@ export default async function ContactPage() {
       action={sendContactAction.bind(null, lang)}
       dict={dict.contact}
       counterTemplate={dict.characterCount}
-      footer={
-        <BackButton fallbackHref={`/${lang}`} label={dict.contact.back} />
-      }
+      back={<BackButton fallbackHref={`/${lang}`} label={dict.contact.back} />}
     />
   );
 }

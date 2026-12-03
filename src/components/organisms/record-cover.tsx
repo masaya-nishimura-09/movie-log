@@ -1,5 +1,4 @@
 import { LocalDate } from "@/components/atoms/local-date";
-import { MaskingTape } from "@/components/atoms/masking-tape";
 import { NotebookHeading } from "@/components/atoms/notebook-heading";
 import { phrases } from "@/components/atoms/phrases";
 import { StarRating } from "@/components/atoms/star-rating";
@@ -25,49 +24,9 @@ export function RecordCoverHeader({ lang, record, dict }: RecordCoverProps) {
       posterUrl={record.posterUrl}
       noPosterLabel={dict.recordCard.noPoster}
       sizes="(min-width: 1024px) 152px, 104px"
-      className="aspect-auto h-39 shadow-[0_8px_16px_rgb(10_41_71/0.2)] lg:h-56 lg:shadow-[0_10px_20px_rgb(10_41_71/0.2)]"
+      className="aspect-auto h-39 shadow-[0_0_0_0.5px_rgb(10_41_71/0.14)] lg:h-56"
     />
   );
-  const rows = [
-    {
-      key: "watchedAt",
-      label: d.watchedAt,
-      value: (
-        <LocalDate
-          date={record.watchedAt}
-          locale={lang}
-          dateStyle="mediumWeekday"
-        />
-      ),
-    },
-    {
-      key: "platform",
-      label: d.platform,
-      value: dict.enums.platform[record.platform],
-    },
-    {
-      key: "score",
-      label: d.score,
-      value: (
-        <StarRating
-          score={record.score}
-          label={interpolate(d.scoreValue, { score: record.score })}
-          className="text-xs lg:gap-0.75 lg:text-sm"
-        />
-      ),
-    },
-    ...(record.moodTags.length > 0
-      ? [
-          {
-            key: "moodTags",
-            label: d.moodTags,
-            value: record.moodTags
-              .map((mood) => dict.enums.moodTag[mood])
-              .join(d.moodSeparator),
-          },
-        ]
-      : []),
-  ];
 
   return (
     <div className="flex flex-wrap items-start gap-3.5 lg:gap-7">
@@ -84,10 +43,9 @@ export function RecordCoverHeader({ lang, record, dict }: RecordCoverProps) {
             {poster}
           </PosterViewer>
         )}
-        <MaskingTape className="-top-2 h-4 w-14 lg:-top-2.5 lg:h-5.5 lg:w-20" />
       </figure>
       <div className="min-w-0 flex-1 basis-40 text-xs leading-7 lg:text-sm">
-        <h1 className="break-words font-bold font-display text-[19px] leading-7 lg:text-[26px]">
+        <h1 className="break-words font-bold font-display text-[22px] leading-[29px] lg:text-[30px] lg:leading-[39px]">
           {phrases(record.title)}
         </h1>
         {record.originalTitle !== "" &&
@@ -96,7 +54,31 @@ export function RecordCoverHeader({ lang, record, dict }: RecordCoverProps) {
               {record.originalTitle}
             </p>
           )}
-        <NotebookFields size="md" rows={rows} className="lg:mt-7" />
+        <p>
+          <LocalDate
+            date={record.watchedAt}
+            locale={lang}
+            dateStyle="mediumWeekday"
+          />
+          <span aria-hidden className="mx-2 text-paper-muted">
+            ・
+          </span>
+          {dict.enums.platform[record.platform]}
+        </p>
+        <p className="flex h-7 items-center">
+          <StarRating
+            score={record.score}
+            label={interpolate(d.scoreValue, { score: record.score })}
+            className="gap-0.5 text-xs lg:text-[13px]"
+          />
+        </p>
+        {record.moodTags.length > 0 && (
+          <p>
+            {record.moodTags
+              .map((mood) => dict.enums.moodTag[mood])
+              .join(d.moodSeparator)}
+          </p>
+        )}
       </div>
     </div>
   );
@@ -111,8 +93,8 @@ export function RecordMovieInfo({
 }) {
   return (
     <section>
-      <NotebookHeading>{label}</NotebookHeading>
-      <NotebookFields size="lg" rows={rows} />
+      <NotebookHeading size="lg">{label}</NotebookHeading>
+      <NotebookFields rows={rows} />
     </section>
   );
 }
@@ -126,7 +108,7 @@ export function RecordOverview({
 }) {
   return (
     <section>
-      <NotebookHeading>{label}</NotebookHeading>
+      <NotebookHeading size="lg">{label}</NotebookHeading>
       <p className="whitespace-pre-wrap">{overview}</p>
     </section>
   );

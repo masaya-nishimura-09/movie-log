@@ -28,22 +28,15 @@ describe("記録の詳細", () => {
       .within(() => {
         cy.get("h1").should("contain.text", "勝手にしやがれ");
         cy.contains("À bout de souffle").should("be.visible");
-        cy.contains("dt", detail.watchedAt)
-          .next("dd")
-          .should("contain.text", "2026/08/16(日)");
-        cy.contains("dt", detail.platform)
-          .next("dd")
-          .should("contain.text", ja.enums.platform.criterion_channel);
-        cy.contains("dt", detail.score)
-          .next("dd")
-          .find("[role=img]")
-          .should("have.attr", "aria-label", "5点中4点");
-        cy.contains("dt", detail.moodTags)
-          .next("dd")
-          .should(
-            "have.text",
-            `${ja.enums.moodTag.stylish}・${ja.enums.moodTag.refreshing}`,
-          );
+        cy.contains("p", "2026/08/16(日)").should(
+          "contain.text",
+          ja.enums.platform.criterion_channel,
+        );
+        cy.get('[role=img][aria-label="5点中4点"]').should("exist");
+        cy.contains(
+          "p",
+          `${ja.enums.moodTag.stylish}・${ja.enums.moodTag.refreshing}`,
+        ).should("be.visible");
         cy.contains("h2", detail.movieInfo).should("be.visible");
         cy.contains("dt", detail.released)
           .next("dd")

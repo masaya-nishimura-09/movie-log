@@ -48,7 +48,7 @@ export function CountryInput({
     <div>
       <div
         className={cn(
-          "flex min-h-7 flex-wrap items-center gap-1 px-0.5 py-0.5 focus-within:border-primary lg:gap-1.5",
+          "flex min-h-9 flex-wrap items-center gap-1.5 px-0.5 py-1.5 focus-within:border-primary",
           notebookLine,
         )}
         aria-invalid={invalid || undefined}
@@ -78,7 +78,7 @@ export function CountryInput({
           onChange={() => setNotFound(false)}
           placeholder={codes.length > 0 ? `+ ${addLabel}` : placeholder}
           autoComplete="off"
-          className="h-6 min-w-24 flex-1 bg-transparent text-[13px] outline-none placeholder:text-[#a8a397] lg:text-sm"
+          className="h-6 min-w-24 flex-1 bg-transparent text-sm outline-none placeholder:text-[#a8a397]"
           onKeyDown={(event) => {
             if (event.key !== "Enter") return;
             event.preventDefault();

@@ -115,7 +115,7 @@ export function MovieTitleField({
         onBlur={close}
       />
       {open && (
-        <div className="absolute top-full left-0 z-20 mt-2 w-[min(17.5rem,calc(100vw-5rem))] rounded-xl bg-[#fffdf8] p-1.5 text-paper-ink shadow-[0_14px_32px_rgb(10_41_71/0.2),0_0_0_1px_rgb(10_41_71/0.06)] max-[30rem]:right-0 max-[30rem]:left-auto">
+        <div className="absolute top-full left-0 z-20 mt-2 w-[min(17.5rem,calc(100vw-5rem))] rounded-xl bg-paper p-1.5 text-paper-ink shadow-[0_14px_32px_rgb(10_41_71/0.2),0_0_0_1px_rgb(10_41_71/0.06)] max-[30rem]:right-0 max-[30rem]:left-auto dark:bg-[#213a54] dark:text-(--beige) dark:shadow-[0_14px_32px_rgb(0_0_0/0.35),0_0_0_1px_rgb(243_228_201/0.08)] dark:[&_.text-paper-muted]:text-[#909595]">
           <p className="px-2.5 pt-1.5 pb-1 text-paper-muted text-xs">
             {listLabel} ・{" "}
             {interpolate(countTemplate, { count: suggestions.length })}
@@ -166,7 +166,7 @@ export function MovieTitleField({
               </div>
             ))}
           </div>
-          <p className="mt-1 border-[rgb(10_41_71/0.08)] border-t px-2.5 pt-2 pb-1 text-paper-muted text-xs leading-5">
+          <p className="mt-1 border-[rgb(10_41_71/0.08)] border-t px-2.5 pt-2 pb-1 text-paper-muted text-xs leading-5 dark:border-[rgb(243_228_201/0.1)]">
             {manualHint}
           </p>
         </div>

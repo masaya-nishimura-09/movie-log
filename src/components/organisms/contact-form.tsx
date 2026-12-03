@@ -12,7 +12,7 @@ import { useFormSubmit } from "@/hooks/use-form-submit";
 import type { Dictionary } from "@/i18n/get-dictionary";
 import type { Locale } from "@/i18n/locales";
 import { cn } from "@/lib/style/cn";
-import { formStack, penInput } from "@/lib/style/paper";
+import { formStack } from "@/lib/style/paper";
 import { dictMessage } from "@/lib/text/dict-message";
 import {
   contactMessageMaxLength,
@@ -28,7 +28,6 @@ type ContactFormProps = {
   ) => Promise<ActionResult<null>>;
   dict: Dictionary["contact"];
   counterTemplate: string;
-  appearance?: "page" | "postcard";
 };
 
 export function ContactForm({
@@ -37,9 +36,7 @@ export function ContactForm({
   action,
   dict,
   counterTemplate,
-  appearance = "page",
 }: ContactFormProps) {
-  const postcard = appearance === "postcard";
   const { state, failure, pending, submit } = useFormSubmit(action);
 
   if (state?.success) {
@@ -57,30 +54,13 @@ export function ContactForm({
 
   return (
     <>
-      {postcard ? (
-        <>
-          <h1 className="mt-4 text-center font-bold font-display text-lg leading-7">
-            {dict.title}
-          </h1>
-          <p className="mt-1 text-center text-[12px] text-paper-muted leading-5">
-            {phrases(dict.intro)}
-          </p>
-        </>
-      ) : (
-        <header className="mb-7 flex flex-col">
-          <h1 className="font-bold font-display text-foreground text-lg leading-7">
-            {dict.title}
-          </h1>
-          <p className="text-[13px] text-foreground-sub leading-7">
-            {phrases(dict.intro)}
-          </p>
-        </header>
-      )}
-      <form
-        onSubmit={submit}
-        noValidate
-        className={cn(formStack, postcard && cn("mt-5", penInput))}
-      >
+      <h1 className="font-bold font-display text-foreground text-lg leading-7">
+        {dict.title}
+      </h1>
+      <p className="mt-1.5 text-muted-foreground text-xs leading-5.5!">
+        {phrases(dict.intro)}
+      </p>
+      <form onSubmit={submit} noValidate className={cn(formStack, "mt-6")}>
         {failure && !failure.errors && (
           <FormAlert>
             {dictMessage(dict, failure.messageKey) ?? dict.unexpectedError}
@@ -129,7 +109,13 @@ export function ContactForm({
           />
         </div>
         <TurnstileWidget lang={lang} siteKey={siteKey} failure={failure} />
-        <Button type="submit" pending={pending} pendingLabel={dict.submitting}>
+        <Button
+          type="submit"
+          size="lg"
+          className="mt-3!"
+          pending={pending}
+          pendingLabel={dict.submitting}
+        >
           {dict.submit}
         </Button>
       </form>

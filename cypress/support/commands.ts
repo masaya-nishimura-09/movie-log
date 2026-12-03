@@ -133,6 +133,9 @@ Cypress.Commands.add("createRecord", (title) => {
 });
 
 Cypress.Commands.add("turnNotebookTo", (text) => {
+  cy.contains("main [data-slot=page-body] > [aria-hidden]", text).should(
+    "exist",
+  );
   cy.get("[aria-live]:visible").should("not.be.empty");
   const look = (): void => {
     cy.get("main").then(($main) => {

@@ -21,7 +21,10 @@ import { useSwipe } from "@/hooks/use-swipe";
 import { useWideScreen } from "@/hooks/use-wide-screen";
 import type { Dictionary } from "@/i18n/get-dictionary";
 import type { NoteHeading } from "@/lib/note/note-headings";
-import { notebookProseStyles, notePhotoStyles } from "@/lib/note/prose-styles";
+import {
+  notebookPhotoStyles,
+  notebookProseStyles,
+} from "@/lib/note/prose-styles";
 import { type BlockSize, paginate } from "@/lib/notebook/paginate";
 import { cn } from "@/lib/style/cn";
 import { interpolate } from "@/lib/text/interpolate";
@@ -39,19 +42,17 @@ type RecordNotebookProps = {
   deleteDict: Dictionary["deleteAttachment"];
 };
 
-type Page =
-  | { kind: "cover"; blocks: number[] }
-  | { kind: "note"; blocks: number[] };
+type Page = { cover: number[]; note: number[] };
 
 type Layout = "spread" | "single";
 
-type Sections = { cover: number[][]; note: number[][] };
+const coverStyles = "text-xs leading-7 lg:text-sm [&>*:not(:first-child)]:mt-7";
+const noteStyles = [notebookProseStyles, notebookPhotoStyles];
 
-const coverStyles =
-  "text-[13px] leading-7 lg:text-sm [&>*:not(:first-child)]:mt-7";
-
-function measureBlocks(container: HTMLElement): BlockSize[] {
-  const children = Array.from(container.children) as HTMLElement[];
+function measureBlocks(containers: HTMLElement[]): BlockSize[] {
+  const children = containers.flatMap(
+    (container) => Array.from(container.children) as HTMLElement[],
+  );
   return children.map((child, index) => {
     const next = children[index + 1];
     const marginBottom = Number.parseFloat(
@@ -62,7 +63,9 @@ function measureBlocks(container: HTMLElement): BlockSize[] {
       advance: next
         ? next.offsetTop - child.offsetTop
         : child.offsetHeight + marginBottom,
-      keepWithNext: /^H[2-6]$/.test(child.tagName),
+      keepWithNext:
+        /^H[2-6]$/.test(child.tagName) ||
+        getComputedStyle(child).float !== "none",
     };
   });
 }
@@ -90,10 +93,9 @@ export function RecordNotebook({
   const wide = useWideScreen();
   const layout: Layout | null =
     wide === null ? null : wide ? "spread" : "single";
-  const [sections, setSections] = useState<Sections>(() => ({
-    cover: [coverBlocks.map((_, index) => index)],
-    note: noteBlocks.length > 0 ? [noteBlocks.map((_, index) => index)] : [],
-  }));
+  const [sections, setSections] = useState<number[][]>(() => [
+    [...coverBlocks, ...noteBlocks].map((_, index) => index),
+  ]);
   const [pageIndex, setPageIndex] = useState(0);
   const [direction, setDirection] = useState<1 | -1>(1);
   const [fadeIn, setFadeIn] = useState(true);
@@ -110,11 +112,10 @@ export function RecordNotebook({
     const note = noteMeasureRef.current;
     if (!layout || !scroller || !cover || !note) return;
     const run = () => {
-      const capacity = contentHeight(scroller);
-      const next = {
-        cover: paginate(measureBlocks(cover), capacity),
-        note: paginate(measureBlocks(note), capacity),
-      };
+      const next = paginate(
+        measureBlocks([cover, note]),
+        contentHeight(scroller),
+      );
       setSections((current) =>
         JSON.stringify(current) === JSON.stringify(next) ? current : next,
       );
@@ -135,10 +136,13 @@ export function RecordNotebook({
     };
   }, [layout]);
 
-  const pages: Page[] = [
-    ...sections.cover.map((blocks) => ({ kind: "cover" as const, blocks })),
-    ...sections.note.map((blocks) => ({ kind: "note" as const, blocks })),
-  ];
+  const coverCount = coverBlocks.length;
+  const pages: Page[] = sections.map((blocks) => ({
+    cover: blocks.filter((block) => block < coverCount),
+    note: blocks
+      .filter((block) => block >= coverCount)
+      .map((block) => block - coverCount),
+  }));
   const step = layout === "spread" ? 2 : 1;
   const lastStart = Math.max(0, pages.length - 1);
   const start = Math.min(
@@ -201,28 +205,29 @@ export function RecordNotebook({
     if (!page) return null;
     const style = { "--page-shift": `${direction * 12}px` } as CSSProperties;
     const animation = still || !fadeIn ? undefined : "animate-page-in";
-    const blocks = page.kind === "cover" ? coverBlocks : noteBlocks;
     return (
-      <div
-        key={index}
-        style={style}
-        className={cn(
-          animation,
-          page.kind === "cover"
-            ? coverStyles
-            : [notebookProseStyles, notePhotoStyles],
+      <div key={index} style={style} className={animation}>
+        {page.cover.length > 0 && (
+          <div className={coverStyles}>
+            {page.cover.map((block) => (
+              <Fragment key={block}>{coverBlocks[block]}</Fragment>
+            ))}
+          </div>
         )}
-      >
-        {page.blocks.map((block) => (
-          <Fragment key={block}>{blocks[block]}</Fragment>
-        ))}
+        {page.note.length > 0 && (
+          <div className={cn(noteStyles, page.cover.length > 0 && "mt-7")}>
+            {page.note.map((block) => (
+              <Fragment key={block}>{noteBlocks[block]}</Fragment>
+            ))}
+          </div>
+        )}
       </div>
     );
   };
 
   const measure = (
     <>
-      <div ref={coverMeasureRef} className={cn("relative", coverStyles)}>
+      <div ref={coverMeasureRef} className={coverStyles}>
         {coverBlocks.map((block, index) => (
           // biome-ignore lint/suspicious/noArrayIndexKey: the blocks never reorder
           <Fragment key={index}>{block}</Fragment>
@@ -230,7 +235,7 @@ export function RecordNotebook({
       </div>
       <div
         ref={noteMeasureRef}
-        className={cn("relative", notebookProseStyles, notePhotoStyles)}
+        className={cn(noteStyles, coverBlocks.length > 0 && "mt-7")}
       >
         {noteBlocks.map((block, index) => (
           // biome-ignore lint/suspicious/noArrayIndexKey: the blocks never reorder
@@ -332,7 +337,7 @@ export function RecordNotebook({
     </RingNotebook>
   );
 
-  const noteStart = pages.findIndex((page) => page.kind === "note");
+  const noteStart = pages.findIndex((page) => page.note.length > 0);
   const tocEntries = [
     { key: "cover", label: dict.tocCover, index: 0, depth: 0 },
     ...(noteStart >= 0 && noteHeadings[0]?.block !== 0
@@ -341,9 +346,7 @@ export function RecordNotebook({
     ...noteHeadings.map((heading) => ({
       key: `h${heading.block}`,
       label: heading.text,
-      index: pages.findIndex(
-        (page) => page.kind === "note" && page.blocks.includes(heading.block),
-      ),
+      index: pages.findIndex((page) => page.note.includes(heading.block)),
       depth: heading.level === 3 ? 1 : 0,
     })),
   ].filter((entry) => entry.index >= 0);

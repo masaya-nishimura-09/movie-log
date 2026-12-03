@@ -44,6 +44,19 @@ describe("paginate", () => {
     ]);
   });
 
+  it("moves a floated photo to the next page when the photo itself does not fit", () => {
+    const photo = { height: 150, advance: 0, keepWithNext: true };
+    expect(paginate([block(448), photo, block(56)], 560)).toEqual([
+      [0],
+      [1, 2],
+    ]);
+  });
+
+  it("keeps a floated photo on the page when the photo and the text beside it fit", () => {
+    const photo = { height: 150, advance: 0, keepWithNext: true };
+    expect(paginate([block(392), photo, block(56)], 560)).toEqual([[0, 1, 2]]);
+  });
+
   it("returns no pages for no blocks", () => {
     expect(paginate([], 560)).toEqual([]);
   });

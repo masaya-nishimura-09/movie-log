@@ -78,7 +78,7 @@ export function AccountFormCard<T>({
           size="sm"
           pending={pending}
           pendingLabel={dict.saving}
-          className="mt-3.5 h-11 w-full px-4 md:h-10 md:w-auto md:self-start"
+          className="mt-4 h-9 self-start px-4.5 font-semibold text-[13px]"
         >
           {dict.save}
         </Button>

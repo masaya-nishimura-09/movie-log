@@ -3,19 +3,30 @@ import { cn } from "@/lib/style/cn";
 
 type NotebookHeadingProps = {
   children: ReactNode;
+  size?: "md" | "lg";
   className?: string;
 };
 
-export function NotebookHeading({ children, className }: NotebookHeadingProps) {
+export function NotebookHeading({
+  children,
+  size = "md",
+  className,
+}: NotebookHeadingProps) {
   return (
     <h2
       className={cn(
-        "flex items-center gap-2 font-bold font-display text-[15px] leading-7 lg:gap-2.5 lg:text-[17px]",
+        "flex min-h-7 items-center gap-2.5 font-bold font-display leading-7",
+        size === "md"
+          ? "text-[15px] lg:text-[17px]"
+          : "text-[19px] lg:text-[21px]",
         className,
       )}
     >
-      <span aria-hidden className="h-0.5 w-3 shrink-0 bg-primary lg:w-4" />
-      {children}
+      <span>{children}</span>
+      <span
+        aria-hidden
+        className="mb-1.75 ml-3 h-[1.5px] shrink-0 grow basis-8 self-end bg-current"
+      />
     </h2>
   );
 }

@@ -21,7 +21,10 @@ describe("新規登録", () => {
     cy.register().then((account) => {
       cy.visit("/ja/account");
       cy.get("#username").should("have.value", account.username);
-      cy.get("#email").should("have.value", account.email);
+      cy.contains("nav a", ja.account.emailTitle).should(
+        "contain.text",
+        account.email,
+      );
     });
   });
 

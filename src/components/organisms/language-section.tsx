@@ -6,9 +6,7 @@ import { ChoiceChip } from "@/components/atoms/choice-chip";
 import { AccountSection } from "@/components/molecules/account-section";
 import { NotebookLoading } from "@/components/organisms/notebook-loading";
 import type { Dictionary } from "@/i18n/get-dictionary";
-import { type Locale, locales } from "@/i18n/locales";
-
-const languageNames: Record<Locale, string> = { ja: "日本語", en: "English" };
+import { type Locale, localeNames, locales } from "@/i18n/locales";
 
 type LanguageSectionProps = {
   lang: Locale;
@@ -32,7 +30,9 @@ export function LanguageSection({ lang, action, dict }: LanguageSectionProps) {
 
   const change = (next: Locale) => {
     window.scrollTo(0, 0);
-    startTransition(() => action(next, pathname.slice(`/${lang}`.length)));
+    startTransition(() =>
+      action(next, pathname.slice(`/${lang}`.length) + window.location.search),
+    );
   };
 
   return (
@@ -55,7 +55,7 @@ export function LanguageSection({ lang, action, dict }: LanguageSectionProps) {
             checked={locale === lang}
             onChange={() => change(locale)}
           >
-            {languageNames[locale]}
+            {localeNames[locale]}
           </ChoiceChip>
         ))}
       </fieldset>

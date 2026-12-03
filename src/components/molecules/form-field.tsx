@@ -42,7 +42,12 @@ export function FormField({
           )}
         </Label>
         {hint && !error && (
-          <span className="text-muted-foreground text-xs">{phrases(hint)}</span>
+          <span
+            data-slot="form-field-hint"
+            className="text-muted-foreground text-xs"
+          >
+            {phrases(hint)}
+          </span>
         )}
       </div>
       {children}

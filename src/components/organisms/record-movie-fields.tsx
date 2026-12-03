@@ -54,16 +54,11 @@ export function RecordMovieFields({
 
   return (
     <div className="flex flex-col">
-      <div className="flex items-center justify-between gap-3">
-        <NotebookHeading>{dict.movieInfo}</NotebookHeading>
-        <p className="hidden text-paper-muted text-xs lg:block">
-          {dict.movieInfoHint}
-        </p>
-      </div>
-      <p className="text-paper-muted text-xs leading-7 lg:hidden">
+      <NotebookHeading>{dict.movieInfo}</NotebookHeading>
+      <p className="text-foreground-sub text-xs leading-5">
         {dict.movieInfoHint}
       </p>
-      <div className="flex flex-col lg:mt-7">
+      <div className="mt-5 flex flex-col">
         <NotebookField
           label={dict.originalTitle}
           htmlFor="originalTitle"

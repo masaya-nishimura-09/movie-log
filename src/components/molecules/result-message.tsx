@@ -19,7 +19,7 @@ type ResultMessageProps = {
 export function ResultMessage({ icon, title, text, note }: ResultMessageProps) {
   const Icon = icons[icon];
   return (
-    <div className="flex flex-col items-start">
+    <div className="flex flex-col items-center text-center">
       <span
         className={cn(
           "grid size-14 place-items-center rounded-full",
@@ -30,14 +30,14 @@ export function ResultMessage({ icon, title, text, note }: ResultMessageProps) {
       >
         <Icon className="size-6.5" strokeWidth={1.6} aria-hidden />
       </span>
-      <h1 className="font-bold font-display text-foreground text-lg leading-7">
+      <h1 className="mt-4 font-bold font-display text-foreground text-lg leading-7">
         {phrases(title)}
       </h1>
-      <output className="text-[13px] text-foreground-sub leading-7">
+      <output className="mt-1.5 text-[13px] text-foreground-sub leading-6!">
         {typeof text === "string" ? phrases(text) : text}
       </output>
       {note && (
-        <p className="text-[13px] text-foreground-sub leading-7">
+        <p className="mt-2 text-[13px] text-foreground-sub leading-6!">
           {phrases(note)}
         </p>
       )}

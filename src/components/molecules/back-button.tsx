@@ -4,7 +4,6 @@ import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { MouseEvent } from "react";
-import { buttonVariants } from "@/components/atoms/button";
 import { hasInAppHistory } from "@/lib/navigation/in-app-history";
 import { cn } from "@/lib/style/cn";
 
@@ -31,9 +30,12 @@ export function BackButton({
     <Link
       href={fallbackHref}
       onClick={handleClick}
-      className={cn(buttonVariants({ variant: "outline" }), className)}
+      className={cn(
+        "inline-flex h-7 items-center gap-1.5 self-start rounded-sm font-medium text-[13px] text-foreground-sub outline-none hover:text-link focus-visible:ring-2 focus-visible:ring-ring",
+        className,
+      )}
     >
-      <ArrowLeft aria-hidden />
+      <ArrowLeft className="size-3.5" aria-hidden />
       {label}
     </Link>
   );

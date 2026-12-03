@@ -97,7 +97,9 @@ export function PageTurner({
           </PopoverContent>
         </Popover>
       ) : (
-        position
+        <span className="flex h-9 items-center px-1 underline decoration-dotted underline-offset-4">
+          {position}
+        </span>
       )}
       <TurnButton turn={next} label={nextLabel}>
         <ChevronRight className="size-5 lg:size-4.5" aria-hidden />

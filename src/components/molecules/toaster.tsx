@@ -10,7 +10,7 @@ function ToastList() {
     <Toast.Root
       key={toast.id}
       toast={toast}
-      className="pointer-events-auto flex items-center gap-2.5 rounded-2xl bg-primary px-4 py-3 text-primary-foreground shadow-[0_3px_0_0_var(--primary-edge)] transition-all duration-200 data-ending-style:-translate-y-2 data-starting-style:-translate-y-2 data-ending-style:opacity-0 data-starting-style:opacity-0"
+      className="pointer-events-auto flex items-center gap-2.5 rounded-2xl bg-primary px-4 py-3 text-primary-foreground shadow-[0_8px_20px_rgb(10_41_71/0.18)] transition-all duration-200 data-ending-style:-translate-y-2 data-starting-style:-translate-y-2 data-ending-style:opacity-0 data-starting-style:opacity-0"
     >
       {toast.type === "success" && (
         <CircleCheck className="size-5 shrink-0" aria-hidden />

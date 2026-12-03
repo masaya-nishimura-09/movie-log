@@ -18,7 +18,7 @@ function section() {
 }
 
 function requestChange(newEmail: string, password: string) {
-  cy.visit("/ja/account");
+  cy.visit("/ja/account?section=email");
   cy.get("#email").clear().type(newEmail);
   cy.get("#emailPassword").type(password);
   section().contains("button", account.save).click();
@@ -42,7 +42,7 @@ describe("メールアドレスの変更の確認", () => {
       cy.visit(`/ja/verify-email-change?token=${emailChangeToken(newEmail)}`);
       cy.contains("h1", t.title).should("be.visible");
       cy.contains(t.description).should("be.visible");
-      cy.visit("/ja/account");
+      cy.visit("/ja/account?section=email");
       cy.get("#email").should("have.value", email);
     });
   });
@@ -78,7 +78,11 @@ describe("メールアドレスの変更の確認", () => {
       cy.contains("button", t.submit).click();
       cy.contains("h1", t.invalidTitle).should("be.visible");
       cy.contains(t.invalidText).should("be.visible");
-      cy.contains("a", t.toAccount).should("have.attr", "href", "/ja/account");
+      cy.contains("a", t.toAccount).should(
+        "have.attr",
+        "href",
+        "/ja/account?section=email",
+      );
     });
   });
 

@@ -24,8 +24,6 @@ export default async function PrivacyPage() {
       updated={legal.updated}
       contactLabel={legal.contactLabel}
       contactHref={`/${lang}/contact`}
-      backLabel={legal.back}
-      backHref={`/${lang}/about`}
     />
   );
 }

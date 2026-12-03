@@ -2,7 +2,7 @@
 
 import { ChevronRight, Plus, X } from "lucide-react";
 import { useState } from "react";
-import { NotebookInput } from "@/components/atoms/notebook-input";
+import { NotebookInput, notebookLine } from "@/components/atoms/notebook-input";
 import {
   Popover,
   PopoverContent,
@@ -15,6 +15,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/molecules/select";
+import { cn } from "@/lib/style/cn";
 import { interpolate } from "@/lib/text/interpolate";
 import { type CreditRole, creditRoleSchema } from "@/schemas/record/enums";
 import type { Credit } from "@/schemas/record/record";
@@ -76,7 +77,14 @@ export function CreditRows({
   }
 
   const renderRow = (row: Row, index: number) => (
-    <div key={row.key} className="flex items-center gap-1.5 lg:gap-2">
+    <div
+      key={row.key}
+      className={cn(
+        "flex h-[37px] items-center focus-within:border-primary",
+        notebookLine,
+      )}
+      aria-invalid={invalid || undefined}
+    >
       <Select
         items={items}
         value={row.creditRole}
@@ -88,7 +96,7 @@ export function CreditRows({
         <SelectTrigger
           aria-label={dict.creditRole}
           size="sm"
-          className="h-6 w-17 shrink-0 rounded-md bg-[rgb(10_41_71/0.06)] px-2 font-normal text-paper-ink text-xs data-[size=sm]:h-6 lg:w-20.5"
+          className="h-9 w-21 shrink-0 justify-between rounded-none border-0 bg-transparent pr-2.5 pl-0.5 font-normal text-[13px] text-foreground-sub shadow-none data-[size=sm]:h-9 dark:bg-transparent"
         >
           <SelectValue />
         </SelectTrigger>
@@ -107,6 +115,7 @@ export function CreditRows({
         aria-label={dict.personName}
         aria-invalid={invalid || undefined}
         data-field={index === 0 ? "credits" : undefined}
+        className="border-b-0 px-2.5"
         onChange={(event) =>
           update(row.key, { personName: event.target.value })
         }
@@ -115,9 +124,9 @@ export function CreditRows({
         type="button"
         aria-label={dict.removeCredit}
         onClick={() => setRows(rows.filter((r) => r.key !== row.key))}
-        className="grid size-6 shrink-0 place-items-center rounded-md text-paper-muted outline-none hover:bg-[rgb(10_41_71/0.06)] focus-visible:ring-2 focus-visible:ring-ring"
+        className="grid size-7 shrink-0 place-items-center rounded-md text-muted-foreground outline-none hover:bg-[rgb(10_41_71/0.06)] focus-visible:ring-2 focus-visible:ring-ring"
       >
-        <X className="size-3" aria-hidden />
+        <X className="size-3.5" aria-hidden />
       </button>
     </div>
   );
@@ -126,7 +135,7 @@ export function CreditRows({
     <button
       type="button"
       onClick={addRow}
-      className="inline-flex h-7 items-center gap-1 rounded-sm font-semibold text-paper-label text-xs outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
+      className="inline-flex h-9 items-center gap-1 rounded-sm font-semibold text-paper-ink text-xs outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
     >
       <Plus className="size-3.5" aria-hidden />
       {dict.addCredit}
@@ -152,7 +161,7 @@ export function CreditRows({
       {rows.slice(0, inlineCount).map(renderRow)}
       {hidden.length > 0 && (
         <Popover open={open} onOpenChange={setOpen}>
-          <PopoverTrigger className="flex h-7 w-full items-center justify-between border-[rgb(10_41_71/0.2)] border-b border-dashed px-0.5 text-left text-xs outline-none focus-visible:ring-2 focus-visible:ring-ring lg:text-[13px]">
+          <PopoverTrigger className="flex h-9 w-full items-center justify-between border-[rgb(10_41_71/0.2)] border-b border-dashed px-0.5 text-left text-[13px] outline-none focus-visible:ring-2 focus-visible:ring-ring">
             {interpolate(dict.moreCredits, {
               count: hidden.length,
               roles: hiddenRoles,
@@ -161,7 +170,7 @@ export function CreditRows({
           </PopoverTrigger>
           <PopoverContent
             align="end"
-            className="max-h-[70dvh] w-[min(34rem,calc(100vw-2rem))] gap-0 rounded-[14px] bg-[#fffdf8] p-4.5 text-paper-ink shadow-[0_18px_40px_rgb(10_41_71/0.22),0_0_0_1px_rgb(10_41_71/0.06)] ring-0"
+            className="max-h-[70dvh] w-[min(34rem,calc(100vw-2rem))] gap-0 rounded-[14px] bg-paper p-4.5 text-paper-ink shadow-[0_18px_40px_rgb(10_41_71/0.22),0_0_0_1px_rgb(10_41_71/0.06)] ring-0"
           >
             <div className="mb-2 flex items-center justify-between">
               <p className="font-bold text-[15px]">

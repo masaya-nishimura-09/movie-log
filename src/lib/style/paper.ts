@@ -1,5 +1,5 @@
-export const ruledLines =
-  "bg-[linear-gradient(to_bottom,transparent_27px,var(--paper-line)_27px,var(--paper-line)_28px)] bg-local bg-size-[100%_28px]";
+export const paperDots =
+  "bg-[radial-gradient(circle,var(--paper-dot)_1px,transparent_1.4px)] bg-local bg-size-[28px_28px] bg-position-[14px_14px]";
 
 export const paperPlaceholder = "placeholder:text-placeholder";
 
@@ -13,6 +13,3 @@ export const coverSurface =
   "rounded-[4px_14px_14px_4px] bg-cover shadow-[inset_0_1px_0_rgb(255_255_255/0.12),inset_0_-2px_0_rgb(0_0_0/0.15),0_24px_48px_rgb(10_41_71/0.22)] md:rounded-[4px_18px_18px_4px] dark:shadow-[inset_0_1px_0_rgb(255_255_255/0.12),inset_0_-2px_0_rgb(0_0_0/0.15),0_24px_48px_rgb(0_0_0/0.35)]";
 
 export const onCover = "[--foreground:var(--beige)] [--logo-ring:#d9b48a]";
-
-export const penInput =
-  "[&_:is(input,textarea)]:font-pen [&_:is(input,textarea)]:text-[17px] [&_:is(input,textarea)]:text-[#1d3f66]";

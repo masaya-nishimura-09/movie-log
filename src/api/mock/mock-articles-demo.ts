@@ -4,6 +4,7 @@ import {
   bulletList,
   doc,
   heading,
+  image,
   type MockArticle,
   orderedList,
   paragraph,
@@ -29,6 +30,7 @@ export const demoArticles: MockArticle[] = [
           "I watched it on MUBI on a Sunday night after dinner. Ninety-eight minutes. I had chosen it because the blurb called it a mystery, so I started without opening my notebook. That turned out to be a mistake: when it ended I could only write a single line.",
         ),
       ),
+      image("/mock-attachments/pamphlet-1.webp"),
       paragraph(
         t(
           "その一行は、「終電の場面が、言葉なしで全部を語っている。」だった。間違ってはいないが、あの場面について、私が観ているあいだに考えたことの一割も入っていない。だから、二日かけて、同じ場面を三回観直して、ここに書き足している。",
@@ -78,6 +80,7 @@ export const demoArticles: MockArticle[] = [
           "00:26 On the sign, only the character for “nine” is slightly chipped",
         ),
       ),
+      image("/mock-attachments/sketch.webp"),
       paragraph(
         text(t("どれも説明されない。", "None of them is explained."), "bold"),
         t(

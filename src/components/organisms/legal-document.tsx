@@ -1,5 +1,3 @@
-import { ArrowLeft } from "lucide-react";
-import Link from "next/link";
 import { NotebookHeading } from "@/components/atoms/notebook-heading";
 import { phrases } from "@/components/atoms/phrases";
 import { TextLink } from "@/components/atoms/text-link";
@@ -14,8 +12,7 @@ type LegalDocumentProps = {
   updated: string;
   contactLabel: string;
   contactHref: string;
-  backLabel: string;
-  backHref: string;
+  layout?: "sections" | "table";
 };
 
 export function LegalDocument({
@@ -26,49 +23,63 @@ export function LegalDocument({
   updated,
   contactLabel,
   contactHref,
-  backLabel,
-  backHref,
+  layout = "sections",
 }: LegalDocumentProps) {
+  const paragraphs = (section: LegalSection, index: number) => (
+    <>
+      {section.p.map((paragraph) => (
+        <p
+          key={paragraph}
+          className="text-[13px] text-foreground-sub leading-7"
+        >
+          {phrases(paragraph)}
+        </p>
+      ))}
+      {index === sections.length - 1 && (
+        <TextLink href={contactHref} className="text-[13px] leading-7">
+          {contactLabel}
+        </TextLink>
+      )}
+    </>
+  );
+
   return (
-    <article className="flex flex-col">
+    <div className="flex flex-col">
       <header>
-        <h1 className="font-bold font-display text-foreground text-lg leading-7">
+        <h1 className="font-bold font-display text-[22px] leading-8">
           {title}
         </h1>
-        <p className="text-muted-foreground text-xs leading-7">
+        <p className="text-paper-muted text-xs leading-7">
           {updatedLabel}: {updated}
         </p>
       </header>
-      <p className="mt-7 text-[13px] text-foreground-sub leading-7">
+      <p className="mt-6 text-[13px] text-foreground-sub leading-7">
         {phrases(intro)}
       </p>
-      {sections.map((section, index) => (
-        <section key={section.h} className="mt-7">
-          <NotebookHeading className="text-foreground">
-            {phrases(section.h)}
-          </NotebookHeading>
-          {section.p.map((paragraph) => (
-            <p
-              key={paragraph}
-              className="text-[13px] text-foreground-sub leading-7"
+      {layout === "table" ? (
+        <dl className="mt-7 border-[rgb(10_41_71/0.12)] border-t">
+          {sections.map((section, index) => (
+            <div
+              key={section.h}
+              className="grid grid-cols-1 gap-x-6 border-[rgb(10_41_71/0.12)] border-b py-2.5 md:grid-cols-[200px_minmax(0,1fr)]"
             >
-              {phrases(paragraph)}
-            </p>
+              <dt className="font-semibold text-paper-label text-xs leading-7">
+                {phrases(section.h)}
+              </dt>
+              <dd>{paragraphs(section, index)}</dd>
+            </div>
           ))}
-          {index === sections.length - 1 && (
-            <TextLink href={contactHref} className="text-[13px] leading-7">
-              {contactLabel}
-            </TextLink>
-          )}
-        </section>
-      ))}
-      <Link
-        href={backHref}
-        className="mt-7 inline-flex h-7 items-center gap-1.5 self-start rounded-sm text-[13px] text-foreground outline-none hover:text-link focus-visible:ring-2 focus-visible:ring-ring"
-      >
-        <ArrowLeft className="size-3.5" aria-hidden />
-        {backLabel}
-      </Link>
-    </article>
+        </dl>
+      ) : (
+        sections.map((section, index) => (
+          <section key={section.h} className="mt-9">
+            <NotebookHeading className="text-base lg:text-base">
+              {phrases(section.h)}
+            </NotebookHeading>
+            {paragraphs(section, index)}
+          </section>
+        ))
+      )}
+    </div>
   );
 }

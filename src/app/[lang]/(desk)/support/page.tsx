@@ -17,14 +17,11 @@ export default async function SupportPage() {
       action={startSupportAction.bind(null, lang)}
       dict={dict.support}
       notes={
-        <TextLink
-          href={`/${lang}/commerce`}
-          className="mt-3 inline-block text-[12px]"
-        >
+        <TextLink href={`/${lang}/commerce`} className="text-xs leading-7">
           {dict.legal.commerceLink}
         </TextLink>
       }
-      footer={
+      back={
         <BackButton
           fallbackHref={`/${lang}/records`}
           label={dict.support.back}

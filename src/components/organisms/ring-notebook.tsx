@@ -1,11 +1,10 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/style/cn";
-import { ruledLines } from "@/lib/style/paper";
+import { paperDots } from "@/lib/style/paper";
 
 type RingNotebookProps = {
   variant: "spread" | "single" | "responsive";
   mirrored?: boolean;
-  plain?: boolean;
   children: ReactNode;
   className?: string;
 };
@@ -39,7 +38,7 @@ function SingleCover({ mirrored = false }: { mirrored?: boolean }) {
             y="5.5"
             rx="9"
             className="h-[calc(100%-12px)] w-[calc(100%-12px)]"
-            stroke="#d9b48a"
+            stroke="rgb(255 236 210 / 0.22)"
             strokeOpacity="0.6"
             strokeWidth="1.5"
             strokeDasharray="5 4"
@@ -58,19 +57,13 @@ function SingleCover({ mirrored = false }: { mirrored?: boolean }) {
   );
 }
 
-function NeighborPage({
-  mirrored = false,
-  plain = false,
-}: {
-  mirrored?: boolean;
-  plain?: boolean;
-}) {
+function NeighborPage({ mirrored = false }: { mirrored?: boolean }) {
   return (
     <div
       aria-hidden="true"
       className={cn(
         "paper-theme absolute top-3.5 bottom-3.5 z-2 w-3 bg-paper",
-        !mirrored && !plain && ruledLines,
+        !mirrored && paperDots,
         mirrored ? "right-0" : "left-0",
       )}
     />
@@ -78,7 +71,7 @@ function NeighborPage({
 }
 
 const gutterShade =
-  "pointer-events-none absolute z-10 w-6 from-[rgb(58_39_24/0.28)] to-transparent";
+  "pointer-events-none absolute z-10 w-6 from-[rgb(58_39_24/0.14)] to-transparent";
 
 function SingleGutter({ mirrored = false }: { mirrored?: boolean }) {
   return (
@@ -88,8 +81,8 @@ function SingleGutter({ mirrored = false }: { mirrored?: boolean }) {
         gutterShade,
         "top-3.5 bottom-3.5",
         mirrored
-          ? "right-3 w-px bg-[rgb(58_39_24/0.3)] from-transparent"
-          : "left-3 bg-linear-to-r shadow-[inset_1px_0_0_rgb(58_39_24/0.25)]",
+          ? "right-3 w-px bg-[rgb(58_39_24/0.18)] from-transparent"
+          : "left-3 bg-linear-to-r shadow-[inset_1px_0_0_rgb(58_39_24/0.13)]",
       )}
     />
   );
@@ -139,7 +132,7 @@ function SpreadCover() {
           y="6.5"
           rx="9"
           className="h-[calc(100%-14px)] w-[calc(100%-14px)]"
-          stroke="#d9b48a"
+          stroke="rgb(255 236 210 / 0.22)"
           strokeOpacity="0.6"
           strokeWidth="1.6"
           strokeDasharray="5 4"
@@ -168,7 +161,7 @@ function SpreadGutter() {
         aria-hidden="true"
         className={cn(
           gutterShade,
-          "top-3.5 bottom-4 left-1/2 bg-linear-to-r shadow-[inset_1px_0_0_rgb(58_39_24/0.3)]",
+          "top-3.5 bottom-4 left-1/2 bg-linear-to-r shadow-[inset_1px_0_0_rgb(58_39_24/0.18)]",
         )}
       />
     </>
@@ -183,7 +176,6 @@ const spreadFrame =
 export function RingNotebook({
   variant,
   mirrored = false,
-  plain = false,
   children,
   className,
 }: RingNotebookProps) {
@@ -225,7 +217,7 @@ export function RingNotebook({
         <SpreadCover />
       </div>
       <div className="contents lg:hidden">
-        <NeighborPage mirrored={mirrored} plain={plain} />
+        <NeighborPage mirrored={mirrored} />
       </div>
       {children}
       <div className="contents lg:hidden">

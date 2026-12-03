@@ -83,7 +83,7 @@ export function RegisterForm({
         <h1 className="font-bold font-display text-foreground text-lg leading-7">
           {dict.title}
         </h1>
-        <p className="text-muted-foreground text-xs">
+        <p className="mt-1.5 text-muted-foreground text-xs leading-5.5!">
           {phrases(dict.description)}
         </p>
       </div>
@@ -144,7 +144,7 @@ export function RegisterForm({
                 type="checkbox"
                 name="agreedToTerms"
                 required
-                className="peer size-full appearance-none rounded-[5px] bg-field outline-none checked:bg-selected-border focus-visible:ring-2 focus-visible:ring-ring"
+                className="peer size-full appearance-none rounded-[5px] border-[1.5px] border-[rgb(10_41_71/0.55)] bg-transparent outline-none checked:border-selected-border checked:bg-selected-border focus-visible:ring-2 focus-visible:ring-ring"
               />
               <Check
                 className="pointer-events-none absolute size-3 text-primary-foreground opacity-0 peer-checked:opacity-100"

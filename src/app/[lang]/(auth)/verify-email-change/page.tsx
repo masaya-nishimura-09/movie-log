@@ -42,7 +42,7 @@ export default async function VerifyEmailChangePage({
         }}
         next={
           loggedIn
-            ? { href: `/${lang}/account`, label: t.toAccount }
+            ? { href: `/${lang}/account?section=email`, label: t.toAccount }
             : { href: `/${lang}/login`, label: t.toLogin }
         }
       />

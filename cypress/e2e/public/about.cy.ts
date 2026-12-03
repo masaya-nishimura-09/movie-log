@@ -3,8 +3,8 @@ import ja from "../../../src/i18n/dictionaries/ja.json";
 describe("このアプリについて", () => {
   it("クレジットと TMDB の表記を表示する", () => {
     cy.visit("/ja/about");
-    cy.contains(ja.about.creditsHeading).should("be.visible");
-    cy.contains(ja.about.tmdbNotice).should("be.visible");
+    cy.contains("h2:visible", ja.about.creditsHeading).should("be.visible");
+    cy.contains("p:visible", ja.about.tmdbNotice).should("be.visible");
   });
 
   it("お問い合わせと応援のページに移れる", () => {

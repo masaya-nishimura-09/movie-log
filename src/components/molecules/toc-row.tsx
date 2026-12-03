@@ -33,7 +33,7 @@ export function TocRow({
         posterUrl={posterUrl}
         noPosterLabel={noPosterLabel}
         sizes="32px"
-        className="aspect-auto h-11 w-7.5 shrink-0 shadow-[0_2px_6px_rgb(10_41_71/0.18)] lg:h-11.5 lg:w-8"
+        className="aspect-auto h-11 w-7.5 shrink-0 shadow-[0_0_0_0.5px_rgb(10_41_71/0.14)] lg:h-11.5 lg:w-8"
       />
       <span className="flex min-w-0 flex-1 flex-col leading-5.5 lg:max-w-60 lg:flex-none lg:leading-6">
         <span className="truncate font-bold font-display text-sm underline-offset-3 group-hover:underline group-hover:decoration-[rgb(139_94_60/0.6)] lg:text-[15px]">
@@ -51,10 +51,7 @@ export function TocRow({
           </span>
         </span>
       </span>
-      <span
-        aria-hidden="true"
-        className="mx-0.5 hidden min-w-4 flex-1 translate-y-1.25 border-[rgb(10_41_71/0.25)] border-b-2 border-dotted lg:block"
-      />
+      <span aria-hidden="true" className="hidden min-w-4 flex-1 lg:block" />
       <StarRating
         score={score}
         label={scoreLabel}
