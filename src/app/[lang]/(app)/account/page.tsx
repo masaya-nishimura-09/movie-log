@@ -131,11 +131,11 @@ export default async function AccountPage({
         </>
       }
     >
-      <RingNotebook variant="responsive" className="max-lg:h-auto">
+      <RingNotebook variant="responsive">
         <NotebookPage
           side="auto-left"
           footer={<span className="tabular-nums">1</span>}
-          className={cn("max-lg:h-auto", current && "max-lg:hidden")}
+          className={cn(current && "max-lg:hidden")}
         >
           <h1 className="font-bold font-display text-2xl leading-10 lg:text-[28px]">
             {d.title}
@@ -186,7 +186,7 @@ export default async function AccountPage({
               <span className="max-lg:hidden">2</span>
             </span>
           }
-          className={cn("max-lg:h-auto", !current && "max-lg:hidden")}
+          className={cn(!current && "max-lg:hidden")}
         >
           {panels[shown]}
         </NotebookPage>
