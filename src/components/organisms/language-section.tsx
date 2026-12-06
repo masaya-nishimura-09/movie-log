@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useTransition } from "react";
+import { createPortal } from "react-dom";
 import { ChoiceChip } from "@/components/atoms/choice-chip";
 import { AccountSection } from "@/components/molecules/account-section";
 import { NotebookLoading } from "@/components/organisms/notebook-loading";
@@ -59,11 +60,13 @@ export function LanguageSection({ lang, action, dict }: LanguageSectionProps) {
           </ChoiceChip>
         ))}
       </fieldset>
-      {pending && (
-        <div className="fixed inset-x-0 top-(--app-header-height) bottom-0 z-40 overflow-hidden bg-background">
-          <NotebookLoading />
-        </div>
-      )}
+      {pending &&
+        createPortal(
+          <div className="fixed inset-x-0 top-(--app-header-height) bottom-0 z-40 overflow-hidden bg-background">
+            <NotebookLoading />
+          </div>,
+          document.querySelector("main") ?? document.body,
+        )}
     </AccountSection>
   );
 }
